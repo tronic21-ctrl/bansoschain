@@ -60,22 +60,6 @@ export function AdminPanel() {
           {admin.activeProgram}: 0xb34b13…50ab
         </p>
       </div>
-
-      <style jsx global>{`
-        @keyframes fadeSlideUp {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-slide-up {
-          animation: fadeSlideUp 0.4s ease-out;
-        }
-      `}</style>
     </main>
   );
 }

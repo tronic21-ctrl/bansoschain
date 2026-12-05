@@ -74,22 +74,6 @@ export function MenuButton({ lang, open, onToggle, onAbout }: MenuButtonProps) {
           </button>
         </div>
       )}
-      <style jsx>{`
-        @keyframes menuPop {
-          from {
-            opacity: 0;
-            transform: scale(0.95);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-        .animate-menu-pop {
-          transform-origin: top right;
-          animation: menuPop 0.15s ease-out;
-        }
-      `}</style>
     </div>
   );
 }

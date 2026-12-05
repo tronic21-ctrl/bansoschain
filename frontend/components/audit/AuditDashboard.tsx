@@ -109,22 +109,6 @@ export function AuditDashboard() {
         )}
 
         {showPrototypeInfo && <PrototypeInfo lang={lang} onClose={() => setShowPrototypeInfo(false)} />}
-
-        <style jsx>{`
-          @keyframes fadeSlideUp {
-            from {
-              opacity: 0;
-              transform: translateY(6px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-          .animate-fade-slide-up {
-            animation: fadeSlideUp 0.4s ease-out;
-          }
-        `}</style>
       </main>
     </>
   );

@@ -15,6 +15,6 @@ export const wagmiAdapter = new WagmiAdapter({
 export const metadata = {
   name: "BanSosChain",
   description: "Audit trail transparansi pencairan bansos on-chain",
-  url: "http://localhost:3000", // ganti sesuai domain kalau nanti di-deploy
+  url: "https://bansoschain.vercel.app",
   icons: [],
 };
