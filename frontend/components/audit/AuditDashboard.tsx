@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { buildAuditRows, type AuditRow } from "@/lib/audit";
-import { fetchAuditTrail } from "@/lib/graphql";
+import type { AuditRow } from "@/lib/audit";
 import { text } from "@/lib/i18n/text";
 import { useLanguage } from "@/lib/i18n/useLanguage";
+import { useAuditTrail } from "@/lib/useAuditTrail";
+import { DocumentTitle } from "@/components/site/DocumentTitle";
 import { Spinner } from "@/components/ui/Spinner";
 import { AuditHeader } from "./AuditHeader";
 import { AuditSearch } from "./AuditSearch";
@@ -24,12 +24,7 @@ export function AuditDashboard() {
   const lang = useLanguage();
   const t = text[lang];
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["audit-trail"],
-    queryFn: fetchAuditTrail,
-    select: (result) => ({ rows: buildAuditRows(result.data), source: result.source }),
-    refetchInterval: 15_000,
-  });
+  const { data, isLoading, error } = useAuditTrail();
 
   const filteredRows = data
     ? data.rows.filter((row) => {
@@ -48,6 +43,7 @@ export function AuditDashboard() {
 
   return (
     <>
+      <DocumentTitle title={t.meta.auditTitle} />
       <AuditHeader
         lang={lang}
         source={data?.source}

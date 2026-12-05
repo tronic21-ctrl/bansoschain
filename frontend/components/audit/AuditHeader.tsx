@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { IndexerSource } from "@/lib/graphql";
 import { text, type Language } from "@/lib/i18n/text";
 import { ConnectButton, IndexerBadge } from "./HeaderControls";
@@ -22,7 +23,7 @@ export function AuditHeader({ lang, source, menuOpen, onToggleMenu, onAbout }: A
 
         {/* Logo: top left on mobile, far left on desktop */}
         <div className="flex min-w-0 items-center order-1">
-          <a href="/" className="flex min-w-0 items-center">
+          <Link href="/" className="flex min-w-0 items-center">
             <Image
               src="/logo-wordmark-dark.svg"
               alt="BanSOSChain"
@@ -31,7 +32,7 @@ export function AuditHeader({ lang, source, menuOpen, onToggleMenu, onAbout }: A
               priority
               className="h-auto w-[133px] sm:h-[42px] sm:w-auto"
             />
-          </a>
+          </Link>
         </div>
 
         {/* Menu: top right on mobile, far right on desktop */}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useAccount, useReadContract } from "wagmi";
 import { beneficiaryRegistryAbi } from "@/lib/abi";
 import { REGISTRY, ZERO_ADDRESS } from "@/lib/contracts";
@@ -7,6 +8,7 @@ import { text } from "@/lib/i18n/text";
 import { useLanguage } from "@/lib/i18n/useLanguage";
 import { useWrongNetwork } from "@/lib/web3-helpers";
 import { Spinner } from "@/components/ui/Spinner";
+import { useDocumentTitle } from "@/components/site/DocumentTitle";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { RegisterForm } from "./RegisterForm";
 import { StatusForm } from "./StatusForm";
@@ -14,7 +16,8 @@ import { btnBase } from "./styles";
 
 export function AdminPanel() {
   const lang = useLanguage();
-  const { common, admin } = text[lang];
+  const { common, admin, meta } = text[lang];
+  useDocumentTitle(meta.adminTitle);
   const { address, isConnected } = useAccount();
   const { isWrongNetwork, isSwitching, trySwitch } = useWrongNetwork();
   const { data: isVerifierWallet, isLoading: checking } = useReadContract({
@@ -50,7 +53,7 @@ export function AdminPanel() {
         <h1 className="font-sans text-2xl">{admin.title}</h1>
         <div className="flex items-center gap-3">
           <LanguageSwitch lang={lang} />
-          <a href="/" className="text-xs font-sans text-foreground/60 hover:text-foreground shrink-0">{admin.back}</a>
+          <Link href="/audit" className="text-xs font-sans text-foreground/60 hover:text-foreground shrink-0">{admin.back}</Link>
         </div>
       </div>
       <div className="border border-border bg-surface p-6 animate-fade-slide-up">

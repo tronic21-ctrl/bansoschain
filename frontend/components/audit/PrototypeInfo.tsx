@@ -58,7 +58,7 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
           <section className="space-y-4 pt-4">
             <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.stepsHeading}</h3>
             <div className="space-y-3">
-              {about.steps.map(({ number, title, description }) => (
+              {t.howItWorks.steps.map(({ number, title, description }) => (
                 <div key={number} className="flex gap-4 border border-border bg-background p-3 sm:p-4 items-start">
                   <div className="flex shrink-0 h-8 w-8 items-center justify-center bg-accent-verified font-mono text-sm text-white">
                     {number}

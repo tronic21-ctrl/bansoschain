@@ -21,6 +21,7 @@ export type AuditRow = {
   registeredBy: string;
   status: DisplayStatus;
   amountPerBeneficiary: string | null;
+  registeredAt: number;
   registeredTxHash: string;
   approvedAt: number | null;
   approvedTxHash: string | null;
@@ -67,6 +68,7 @@ export function buildAuditRows(data: AuditTrailData): AuditRow[] {
       registeredBy: b.registeredBy,
       status,
       amountPerBeneficiary: program?.amountPerBeneficiary ?? null,
+      registeredAt: Number(b.registeredAt),
       registeredTxHash: b.txHash,
       approvedAt: approval ? Number(approval.approvedAt) : null,
       approvedTxHash: approval?.txHash ?? null,

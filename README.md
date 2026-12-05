@@ -4,7 +4,8 @@ A public, on-chain proof layer for social-aid disbursements - verifiable by anyo
 
 Built for Indonesia Web3 Hackathon 2026.
 
-- **Live dashboard:** https://bansoschain.vercel.app
+- **Landing page:** https://bansoschain.vercel.app
+- **Audit dashboard:** https://bansoschain.vercel.app/audit
 - **Demo video:** https://youtu.be/N0RGXMtwoaw?si=jnsLb0csy-ewsMu5
 - **Contracts (BSC Testnet):**
   - DisbursementPool: [`0x58Cb1E7Cc9C5812afb586E77c72bc452D3a528BC`](https://testnet.bscscan.com/address/0x58Cb1E7Cc9C5812afb586E77c72bc452D3a528BC)
@@ -81,7 +82,7 @@ Token-agnostic by design: the program token is a plain address, so USDT or IDRX 
 - `SmartContract/` - Foundry project (BeneficiaryRegistry, DisbursementPool)
 - `ponder/` - indexer (Ponder + GraphQL)
 - `ai-verify/` - AI verification service
-- `frontend/` - Next.js dashboard
+- `frontend/` - Next.js landing page (`/`) and audit dashboard (`/audit`)
 
 ## Running locally
 

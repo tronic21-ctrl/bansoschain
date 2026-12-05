@@ -2,8 +2,8 @@ export function shortenHex(value: string, chars = 6): string {
   return `${value.slice(0, chars + 2)}...${value.slice(-4)}`;
 }
 
-export function formatTimestamp(unixSeconds: number): string {
-  return new Date(unixSeconds * 1000).toLocaleString("id-ID", {
+export function formatTimestamp(unixSeconds: number, locale = "id-ID"): string {
+  return new Date(unixSeconds * 1000).toLocaleString(locale, {
     dateStyle: "medium",
     timeStyle: "short",
   });

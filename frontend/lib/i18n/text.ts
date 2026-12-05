@@ -82,13 +82,6 @@ const id = {
     simulatedNotice:
       "Data yang ditampilkan saat ini hanyalah data simulasi untuk keperluan lomba (hackathon), bukan data resmi pemerintah.",
     stepsHeading: "Cara Kerja BanSOSChain",
-    steps: [
-      { number: "01", title: "Pengajuan", description: "Data calon penerima bantuan dimasukkan ke dalam sistem secara aman." },
-      { number: "02", title: "Verifikasi Cerdas", description: "Sistem AI membantu menilai kelayakan data, hasilnya tetap bisa ditinjau ulang oleh verifier manusia." },
-      { number: "03", title: "Persetujuan", description: "Jika layak, pengajuan disetujui dan dicatat permanen dalam sistem." },
-      { number: "04", title: "Masa Sanggah", description: "Masyarakat diberi waktu 24 jam untuk melapor jika ada penerima yang fiktif atau salah sasaran." },
-      { number: "05", title: "Dana Cair", description: "Bantuan ditransfer langsung ke dompet digital penerima, tanpa perantara." },
-    ],
     benefitsHeading: "Keunggulan Sistem Ini",
     benefits: [
       { title: "Transparan Sejak Dirancang", description: "Setiap langkah dicatat on-chain. Catatan yang sudah tersimpan tidak bisa dihapus atau diubah diam-diam." },
@@ -149,6 +142,134 @@ const id = {
     submitted: "Sanggahan Terkirim ✓",
     submit: "Kirim Sanggahan",
     failed: "Gagal Mengajukan Sanggahan",
+  },
+
+  meta: {
+    homeTitle: "BanSOSChain | Setiap rupiah bansos, tercatat",
+    homeDescription:
+      "Jejak audit publik untuk pencairan bantuan sosial. Setiap tahap, dari pengajuan sampai dana cair, tercatat di blockchain dan bisa diperiksa siapa saja. Prototipe di BSC Testnet.",
+    auditTitle: "Audit pencairan | BanSOSChain",
+    adminTitle: "Panel admin | BanSOSChain",
+  },
+
+  nav: {
+    home: "BanSOSChain, ke beranda",
+    skipToContent: "Langsung ke konten",
+    mainNav: "Navigasi utama",
+    howItWorks: "Cara kerja",
+    audit: "Audit",
+    contracts: "Kontrak",
+    openAudit: "Buka audit",
+    menu: "Menu",
+    closeMenu: "Tutup menu",
+    language: "Bahasa",
+  },
+
+  // Shared by the landing cards and the About dialog, so both tell the same story.
+  howItWorks: {
+    kicker: "Cara kerja",
+    title: "Empat langkah, semuanya tercatat.",
+    seeInAudit: "Lihat di audit",
+    steps: [
+      {
+        number: "01",
+        title: "Diajukan",
+        description: "Pengajuan masuk ke kontrak BeneficiaryRegistry. Penerima dikenali lewat ID hash, bukan NIK.",
+      },
+      {
+        number: "02",
+        title: "Dicek AI",
+        description:
+          "Model AI menilai pengajuan, dan keputusannya langsung ditulis on-chain tanpa persetujuan manusia lebih dulu. Ini keterbatasan yang kami akui. Pengamannya ada sesudahnya: masa sanggah 24 jam, sanggahan dari siapa pun, dan suspend oleh verifier sebelum dana cair.",
+      },
+      {
+        number: "03",
+        title: "Masa sanggah 24 jam",
+        description:
+          "Dana terkunci 24 jam setelah disetujui. Siapa pun bisa mengajukan sanggahan, dan sanggahan itu tercatat on-chain. Sanggahan tidak menghentikan pencairan dengan sendirinya: verifier yang menilai, dan bisa men-suspend penerima sebelum dana cair.",
+      },
+      {
+        number: "04",
+        title: "Dicairkan",
+        description:
+          "Dana dikirim ke wallet penerima yang tercatat. Siapa pun boleh memicu pencairan, tapi tujuannya tidak bisa dibelokkan.",
+      },
+    ],
+  },
+
+  landing: {
+    hero: {
+      kicker: "Prototipe di BSC Testnet",
+      title: "Setiap rupiah bansos, tercatat.",
+      body: "BanSOSChain mencatat pencairan bantuan sosial di blockchain publik, dari pengajuan sampai dana cair. Siapa pun bisa memeriksanya, tanpa izin dan tanpa akun.",
+      secondary: "Lihat cara kerjanya",
+    },
+    receipt: {
+      label: "Bukti pencairan",
+      caption: "Satu pencairan, apa adanya dari data audit.",
+      sourceLive: "Live dari indexer",
+      sourceFallback: "Mode Demo, data cadangan",
+      recipient: "Penerima (ID hash)",
+      program: "Program",
+      submitted: "Diajukan",
+      approved: "Disetujui AI",
+      objectionWindow: "Masa sanggah",
+      objectionWindowValue: "24 jam",
+      disbursed: "Dana cair",
+      objections: "Sanggahan",
+      amount: "Jumlah",
+      tokenNote: "mDANA adalah token uji, tanpa nilai uang.",
+      viewTx: "Lihat transaksi di BscScan",
+      noTx: "Hash transaksi tidak tersedia di Mode Demo.",
+      empty: "Belum ada pencairan yang tercatat.",
+      loading: "Memuat bukti pencairan…",
+      seeAll: "Lihat semua pencairan",
+    },
+    stats: {
+      heading: "Dalam angka",
+      items: [
+        {
+          value: "Rp9,7",
+          unit: "miliar",
+          label: "Nilai program bansos daerah 2023 di Maluku Tengah yang sedang diselidiki kejaksaan. Kerugian negara belum dihitung.",
+          source: "Sumber: Kompas, Juni 2026",
+        },
+        { value: "24", unit: "jam", label: "Masa sanggah setelah persetujuan, sebelum dana bisa dicairkan.", source: "" },
+        { value: "2", unit: "kontrak", label: "Terverifikasi di BscScan Testnet. 19 tes, coverage cabang 100%.", source: "" },
+      ],
+    },
+    positioning: {
+      kicker: "Posisinya",
+      statement: "BanSOSChain tidak menggantikan DTSEN.",
+      body: "Siapa yang berhak menerima bansos tetap ditentukan seperti sekarang, lewat DTSEN (Data Tunggal Sosial Ekonomi Nasional) dan dinas sosial. BanSOSChain mulai bekerja sesudahnya: mencatat apa yang terjadi pada setiap pengajuan sampai dana diterima, supaya klaim \"sudah disalurkan\" bisa dibuktikan, bukan sekadar dipercaya.",
+      stages: [
+        { tag: "Tahap 1", where: "Di luar sistem", title: "Kelayakan", body: "DTSEN dan dinas sosial menentukan siapa yang berhak." },
+        { tag: "Tahap 2", where: "Di BanSOSChain", title: "Pencairan", body: "Pengajuan dicek, bisa disanggah, lalu dicairkan. Setiap langkah tercatat on-chain." },
+      ],
+    },
+    honest: {
+      kicker: "Catatan jujur",
+      title: "Ini prototipe, bukan sistem resmi.",
+      body: [
+        "BanSOSChain berjalan di BSC Testnet. Kedua kontraknya nyata dan terverifikasi, dan keputusan AI serta masa sanggah benar-benar terjadi on-chain.",
+        "Yang disimulasikan: para pemohon (profil sintetis untuk skenario Maluku Tengah) dan tokennya (mDANA, token uji tanpa nilai uang).",
+        "Kasus Maluku Tengah dikutip hanya sebagai motivasi. BanSOSChain tidak membuat klaim apa pun tentang kasus itu, dan dugaan tetap dugaan sampai diputus pengadilan.",
+      ],
+      limitations: "Baca keterbatasan yang diketahui",
+    },
+    contracts: {
+      kicker: "Kontrak",
+      title: "Periksa sendiri di BscScan.",
+      body: "Kedua kontrak terverifikasi di BscScan Testnet, jadi kode dan riwayat transaksinya bisa dibaca langsung.",
+      registry: "Daftar penerima dan statusnya.",
+      pool: "Program, masa sanggah, dan pencairan dana.",
+    },
+    footer: {
+      tagline: "Jejak audit publik untuk pencairan bansos.",
+      github: "Kode sumber di GitHub",
+      demoVideo: "Video demo",
+      builtFor: "Dibuat untuk Indonesia Web3 Hackathon 2026.",
+    },
   },
 
   admin: {
@@ -248,13 +369,6 @@ const en: Text = {
       "BanSOSChain is a public audit trail for social aid in Indonesia. Every step, from application to disbursement, is recorded on-chain and can be checked by anyone, so misuse is harder to hide.",
     simulatedNotice: "The data currently shown is simulated for the hackathon, not official government data.",
     stepsHeading: "How BanSOSChain Works",
-    steps: [
-      { number: "01", title: "Registration", description: "Beneficiary data is securely registered into the system." },
-      { number: "02", title: "Smart Verification", description: "An AI system helps assess eligibility, with results a human verifier can still review." },
-      { number: "03", title: "Approval", description: "If eligible, the application is approved and permanently recorded." },
-      { number: "04", title: "Public Review", description: "The public is given a 24-hour window to report any fictitious or ineligible recipients." },
-      { number: "05", title: "Disbursement", description: "Funds are transferred directly to the recipient's digital wallet, with no middlemen." },
-    ],
     benefitsHeading: "Key Benefits",
     benefits: [
       { title: "Transparent by Design", description: "Every step is recorded on-chain. Recorded entries cannot be deleted or quietly altered." },
@@ -315,6 +429,133 @@ const en: Text = {
     submitted: "Objection Submitted ✓",
     submit: "Submit Objection",
     failed: "Objection Failed",
+  },
+
+  meta: {
+    homeTitle: "BanSOSChain | Every rupiah of social aid, on the record",
+    homeDescription:
+      "A public audit trail for social aid disbursements. Every step, from application to payout, is recorded on-chain and open to anyone. Prototype on BSC Testnet.",
+    auditTitle: "Disbursement audit | BanSOSChain",
+    adminTitle: "Admin panel | BanSOSChain",
+  },
+
+  nav: {
+    home: "BanSOSChain, go to home",
+    skipToContent: "Skip to content",
+    mainNav: "Main navigation",
+    howItWorks: "How it works",
+    audit: "Audit",
+    contracts: "Contracts",
+    openAudit: "Open audit",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    language: "Language",
+  },
+
+  howItWorks: {
+    kicker: "How it works",
+    title: "Four steps, all on the record.",
+    seeInAudit: "See it in the audit",
+    steps: [
+      {
+        number: "01",
+        title: "Submitted",
+        description: "An application enters the BeneficiaryRegistry contract. Recipients are identified by an ID hash, not a national ID number.",
+      },
+      {
+        number: "02",
+        title: "Checked by AI",
+        description:
+          "An AI model assesses the application, and its verdict is written on-chain directly, with no human approval first. That is a limitation we acknowledge. The safeguards come after: a 24-hour objection window, objections from anyone, and a verifier who can suspend the recipient before payout.",
+      },
+      {
+        number: "03",
+        title: "24-hour objection window",
+        description:
+          "Funds stay locked for 24 hours after approval. Anyone can file an objection, and it is recorded on-chain. An objection does not stop the payout by itself: a verifier reviews it and can suspend the recipient before funds move.",
+      },
+      {
+        number: "04",
+        title: "Disbursed",
+        description:
+          "Funds go to the recipient wallet on record. Anyone can trigger the payout, but no one can redirect it.",
+      },
+    ],
+  },
+
+  landing: {
+    hero: {
+      kicker: "Prototype on BSC Testnet",
+      title: "Every rupiah of social aid, on the record.",
+      body: "BanSOSChain records social aid disbursements on a public blockchain, from application to payout. Anyone can check them, with no permission and no account.",
+      secondary: "See how it works",
+    },
+    receipt: {
+      label: "Disbursement receipt",
+      caption: "One disbursement, exactly as the audit data shows it.",
+      sourceLive: "Live from the indexer",
+      sourceFallback: "Demo Mode, backup data",
+      recipient: "Recipient (ID hash)",
+      program: "Program",
+      submitted: "Submitted",
+      approved: "Approved by AI",
+      objectionWindow: "Objection window",
+      objectionWindowValue: "24 hours",
+      disbursed: "Disbursed",
+      objections: "Objections",
+      amount: "Amount",
+      tokenNote: "mDANA is a test token with no monetary value.",
+      viewTx: "View transaction on BscScan",
+      noTx: "Transaction hash is not available in Demo Mode.",
+      empty: "No disbursement has been recorded yet.",
+      loading: "Loading disbursement receipt…",
+      seeAll: "See all disbursements",
+    },
+    stats: {
+      heading: "By the numbers",
+      items: [
+        {
+          value: "IDR 9.7",
+          unit: "billion",
+          label: "Value of a 2023 regional social aid program in Maluku Tengah now under investigation by prosecutors. State losses have not been calculated yet.",
+          source: "Source: Kompas, June 2026",
+        },
+        { value: "24", unit: "hours", label: "Objection window after approval, before funds can be paid out.", source: "" },
+        { value: "2", unit: "contracts", label: "Verified on BscScan Testnet. 19 tests, 100% branch coverage.", source: "" },
+      ],
+    },
+    positioning: {
+      kicker: "Where it fits",
+      statement: "BanSOSChain does not replace DTSEN.",
+      body: "Who is entitled to social aid is still decided the way it is today, through DTSEN (Indonesia's national socio-economic registry) and the social affairs offices. BanSOSChain starts after that: it records what happens to each application until the money arrives, so a claim of \"already paid out\" can be proven, not just trusted.",
+      stages: [
+        { tag: "Stage 1", where: "Outside the system", title: "Eligibility", body: "DTSEN and social affairs offices decide who is entitled." },
+        { tag: "Stage 2", where: "On BanSOSChain", title: "Disbursement", body: "Applications are checked, can be objected to, then paid out. Every step is recorded on-chain." },
+      ],
+    },
+    honest: {
+      kicker: "An honest note",
+      title: "This is a prototype, not an official system.",
+      body: [
+        "BanSOSChain runs on BSC Testnet. Both contracts are real and verified, and the AI verdicts and objection window really happen on-chain.",
+        "What is simulated: the applicants (synthetic profiles for a Maluku Tengah scenario) and the token (mDANA, a test token with no monetary value).",
+        "The Maluku Tengah case is cited only as motivation. BanSOSChain makes no claim about that case, and allegations remain allegations until a court decides.",
+      ],
+      limitations: "Read the known limitations",
+    },
+    contracts: {
+      kicker: "Contracts",
+      title: "Check it yourself on BscScan.",
+      body: "Both contracts are verified on BscScan Testnet, so their code and transaction history can be read directly.",
+      registry: "Recipient registry and status.",
+      pool: "Programs, objection window and payouts.",
+    },
+    footer: {
+      tagline: "A public audit trail for social aid disbursements.",
+      github: "Source code on GitHub",
+      demoVideo: "Demo video",
+      builtFor: "Built for Indonesia Web3 Hackathon 2026.",
+    },
   },
 
   admin: {
