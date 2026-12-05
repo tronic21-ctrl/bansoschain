@@ -1,0 +1,90 @@
+"use client";
+
+import { useEffect } from "react";
+import { text, type Language } from "@/lib/i18n/text";
+
+export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: Language }) {
+  const t = text[lang];
+  const about = t.about;
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto border border-border bg-surface p-5 shadow-xl sm:p-6"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="prototype-info-title"
+      >
+        <div className="mb-5 flex items-start justify-between gap-4 border-b border-border pb-4">
+          <div>
+            <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-accent-verified">
+              {about.kicker}
+            </p>
+            <h2 id="prototype-info-title" className="font-sans text-2xl">
+              {about.title}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="shrink-0 text-sm text-foreground/50 underline hover:text-foreground"
+          >
+            {t.common.close}
+          </button>
+        </div>
+
+        <div className="space-y-6 text-sm leading-relaxed">
+          <section className="space-y-3">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.aboutHeading}</h3>
+            <p className="text-base font-sans">{about.intro}</p>
+            <p className="bg-accent-warning p-3 text-white">{about.simulatedNotice}</p>
+          </section>
+
+          <section className="space-y-4 pt-4">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.stepsHeading}</h3>
+            <div className="space-y-3">
+              {about.steps.map(({ number, title, description }) => (
+                <div key={number} className="flex gap-4 border border-border bg-background p-3 sm:p-4 items-start">
+                  <div className="flex shrink-0 h-8 w-8 items-center justify-center bg-accent-verified font-mono text-sm text-white">
+                    {number}
+                  </div>
+                  <div>
+                    <div className="font-sans font-medium text-base mb-1">{title}</div>
+                    <p className="text-sm text-foreground/70">{description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-4 pt-4 border-t border-border mt-6">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.benefitsHeading}</h3>
+            <dl className="grid gap-4 sm:grid-cols-2">
+              {about.benefits.map(({ title, description }) => (
+                <div key={title} className="border-t border-border pt-3">
+                  <dt className="font-sans font-medium text-base mb-1">{title}</dt>
+                  <dd className="text-sm text-foreground/70">{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      </section>
+    </div>
+  );
+}

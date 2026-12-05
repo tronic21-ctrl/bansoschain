@@ -1,83 +1,31 @@
 import { useAccount, useChainId, useSwitchChain } from "wagmi";
+import { text, type ContractErrorKey, type Language } from "@/lib/i18n/text";
 
 export const BSC_TESTNET_ID = 97;
 
-type ErrorLang = "id" | "en";
-
-const ERROR_MESSAGES: Array<{ match: string[]; id: string; en: string }> = [
-  {
-    match: ["User rejected", "user rejected", "denied", "Rejected"],
-    id: "Transaksi dibatalkan di dompet (User rejected).",
-    en: "Transaction was cancelled in your wallet.",
-  },
-  {
-    match: ["insufficient funds"],
-    id: "Saldo tBNB di dompet tidak mencukupi untuk gas fee.",
-    en: "Not enough tBNB in your wallet to pay the gas fee.",
-  },
-  {
-    match: ["MasihMasaSanggah"],
-    id: "Belum bisa dicairkan - masih dalam masa sanggah 24 jam sejak disetujui.",
-    en: "Cannot disburse yet - the 24-hour objection window since approval is still open.",
-  },
-  {
-    match: ["BukanEligible"],
-    id: "Penerima ini berstatus tidak eligible (kemungkinan disuspend atau ditolak) - dana tidak bisa dicairkan.",
-    en: "This recipient is not eligible (likely suspended or rejected) - funds cannot be disbursed.",
-  },
-  {
-    match: ["ProgramTidakAktif"],
-    id: "Program bansos ini sudah tidak aktif.",
-    en: "This aid program is no longer active.",
-  },
-  {
-    match: ["SudahDiklaim"],
-    id: "Dana untuk penerima ini sudah pernah dicairkan sebelumnya.",
-    en: "Funds for this recipient have already been disbursed.",
-  },
-  {
-    match: ["CapTerlampaui"],
-    id: "Batas total dana program ini sudah terlampaui.",
-    en: "This program's total funding cap has been exceeded.",
-  },
-  {
-    match: ["LewatBatasNominal"],
-    id: "Nominal pencairan melebihi batas maksimum per transaksi.",
-    en: "The disbursement amount exceeds the maximum per transaction.",
-  },
-  {
-    match: ["BelumWaktunya"],
-    id: "Belum waktunya untuk pencairan periode ini.",
-    en: "It is not yet time for this period's disbursement.",
-  },
-  {
-    match: ["BelumDisetujui"],
-    id: "Pencairan ini belum disetujui verifier.",
-    en: "This disbursement has not been approved by a verifier yet.",
-  },
-  {
-    match: ["BukanVerifier"],
-    id: "Wallet ini bukan verifier terdaftar.",
-    en: "This wallet is not a registered verifier.",
-  },
-  {
-    match: ["PenerimaSudahTerdaftar"],
-    id: "ID Hash ini sudah terdaftar sebelumnya.",
-    en: "This ID Hash is already registered.",
-  },
-  {
-    match: ["PenerimaTidakDitemukan"],
-    id: "ID Hash ini belum pernah diajukan.",
-    en: "This ID Hash has not been submitted before.",
-  },
+// Substrings in a wallet or contract error, mapped to a readable message in lib/i18n/text.ts.
+const ERROR_MATCHERS: Array<{ match: string[]; key: ContractErrorKey }> = [
+  { match: ["User rejected", "user rejected", "denied", "Rejected"], key: "userRejected" },
+  { match: ["insufficient funds"], key: "insufficientFunds" },
+  { match: ["MasihMasaSanggah"], key: "stillInObjectionWindow" },
+  { match: ["BukanEligible"], key: "notEligible" },
+  { match: ["ProgramTidakAktif"], key: "programInactive" },
+  { match: ["SudahDiklaim"], key: "alreadyClaimed" },
+  { match: ["CapTerlampaui"], key: "capExceeded" },
+  { match: ["LewatBatasNominal"], key: "amountOverLimit" },
+  { match: ["BelumWaktunya"], key: "notYetTime" },
+  { match: ["BelumDisetujui"], key: "notApproved" },
+  { match: ["BukanVerifier"], key: "notVerifier" },
+  { match: ["PenerimaSudahTerdaftar"], key: "alreadyRegistered" },
+  { match: ["PenerimaTidakDitemukan"], key: "beneficiaryNotFound" },
 ];
 
-export function parseContractError(err: unknown, lang: ErrorLang = "id"): string {
+export function parseContractError(err: unknown, lang: Language = "id"): string {
   if (!err) return "";
   const errObj = err as { shortMessage?: string; message?: string };
   const msg = [errObj.shortMessage, errObj.message].filter(Boolean).join(" ") || String(err);
-  for (const entry of ERROR_MESSAGES) {
-    if (entry.match.some((m) => msg.includes(m))) return entry[lang];
+  for (const entry of ERROR_MATCHERS) {
+    if (entry.match.some((m) => msg.includes(m))) return text[lang].errors[entry.key];
   }
   return errObj.shortMessage || (msg.length > 120 ? msg.slice(0, 120) + "…" : msg);
 }

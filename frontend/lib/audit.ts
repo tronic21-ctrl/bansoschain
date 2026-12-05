@@ -77,15 +77,6 @@ export function buildAuditRows(data: AuditTrailData): AuditRow[] {
   });
 }
 
-export const STATUS_LABEL: Record<DisplayStatus, string> = {
-  menunggu_verifikasi: "Menunggu Verifikasi",
-  ditolak: "Ditolak",
-  disuspend: "Disuspend",
-  disetujui_masa_sanggah: "Disetujui - Masa Sanggah",
-  siap_cair: "Siap Dicairkan",
-  dicairkan: "Dicairkan",
-};
-
 export const STATUS_COLOR: Record<DisplayStatus, string> = {
   menunggu_verifikasi: "text-foreground/50",
   ditolak: "text-accent-rejected",
