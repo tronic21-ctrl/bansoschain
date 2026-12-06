@@ -46,6 +46,11 @@
   --radius-panel: 1.75rem;
 }
 
+/* Extra breakpoint at 1440px: from here the header pill has room for the data-source badge. */
+@theme {
+  --breakpoint-hd: 90rem;
+}
+
 /* Type scale. Display sizes are fluid between 390px and 1440px wide; Inter tops out at 600. */
 @theme {
   --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);

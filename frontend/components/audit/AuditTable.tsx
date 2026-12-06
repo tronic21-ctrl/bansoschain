@@ -51,7 +51,11 @@ export function AuditTable({ rows, hasAnyRows, selectedId, onSelect, lang }: Aud
                   aria-label={t.dashboard.viewRowDetails(shortenHex(row.idHash))}
                   className={`cursor-pointer border-b border-border transition-colors last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-verified ${selected ? "bg-plane-cream" : "hover:bg-plane-cream/60"}`}
                 >
-                  <td className={`break-words px-3 py-3 sm:px-5 ${selected ? "font-medium" : ""}`}>{shortenHex(row.idHash)}</td>
+                  <td className={`whitespace-nowrap px-3 py-3 sm:px-5 ${selected ? "font-medium" : ""}`}>
+                    {/* 390px leaves about 98px here; the shorter form always fits, even in medium weight. */}
+                    <span className="sm:hidden">{shortenHex(row.idHash, 4)}</span>
+                    <span className="hidden sm:inline">{shortenHex(row.idHash)}</span>
+                  </td>
                   <td className="px-3 py-3 sm:px-5">
                     <span className="flex flex-wrap items-center gap-1.5">
                       <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_PILL[row.status]}`}>
