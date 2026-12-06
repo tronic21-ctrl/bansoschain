@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { AuditRow } from "@/lib/audit";
 import { text } from "@/lib/i18n/text";
 import { useLanguage } from "@/lib/i18n/useLanguage";
+import { SNAPSHOT_BLOCK, snapshotDate } from "@/lib/snapshot";
 import { useAuditTrail } from "@/lib/useAuditTrail";
 import { DocumentTitle } from "@/components/site/DocumentTitle";
 import { Spinner } from "@/components/ui/Spinner";
@@ -65,7 +66,7 @@ export function AuditDashboard() {
 
         {data && data.source === "fallback" && (
           <div className="border border-border bg-background p-3.5 font-sans text-xs text-foreground/70">
-            {t.dashboard.fallbackBanner}
+            {t.dashboard.fallbackBanner(snapshotDate(lang), SNAPSHOT_BLOCK)}
           </div>
         )}
 
@@ -97,7 +98,6 @@ export function AuditDashboard() {
               <DetailPanel
                 row={data.rows.find((r) => r.idHash === selected.idHash) ?? selected}
                 lang={lang}
-                source={data.source}
                 onClose={() => setSelected(null)}
               />
             )}

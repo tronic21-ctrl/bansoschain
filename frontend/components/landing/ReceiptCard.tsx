@@ -6,6 +6,7 @@ import { bscscanTx } from "@/lib/contracts";
 import { formatAmount, formatTimestamp, shortenHex } from "@/lib/format";
 import type { IndexerSource } from "@/lib/graphql";
 import { text, type Language } from "@/lib/i18n/text";
+import { snapshotDate } from "@/lib/snapshot";
 import { useAuditTrail } from "@/lib/useAuditTrail";
 import { ArrowIcon } from "@/components/site/ArrowIcon";
 
@@ -66,8 +67,8 @@ function ReceiptBody({ row, source, lang }: { row: AuditRow; source: IndexerSour
     [r.submitted, date(row.registeredAt)],
   ];
   if (row.approvedAt) lines.push([r.approved, date(row.approvedAt)]);
-  // A fixed rule rather than a computed end time: the bundled demo data has a payout
-  // timestamp a few minutes inside the window, which the contract would never allow.
+  // A fixed rule rather than a computed end time: the indexer keeps the first approval,
+  // while the contract restarts the window from the latest one.
   lines.push([r.objectionWindow, r.objectionWindowValue]);
   if (row.disbursedAt) lines.push([r.disbursed, date(row.disbursedAt)]);
   lines.push([r.objections, String(row.disputes.length)]);
@@ -99,7 +100,7 @@ function ReceiptBody({ row, source, lang }: { row: AuditRow; source: IndexerSour
             aria-hidden="true"
             className={`h-1.5 w-1.5 rounded-full ${source === "live" ? "bg-accent-verified" : "bg-foreground/40"}`}
           />
-          {source === "live" ? r.sourceLive : r.sourceFallback}
+          {source === "live" ? r.sourceLive : r.sourceFallback(snapshotDate(lang, "short"))}
         </span>
         {row.disbursedTxHash ? (
           <a

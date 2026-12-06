@@ -6,6 +6,7 @@ import { beneficiaryRegistryAbi } from "@/lib/abi";
 import { REGISTRY, ZERO_ADDRESS } from "@/lib/contracts";
 import { shortenHex } from "@/lib/format";
 import { text, type Language } from "@/lib/i18n/text";
+import { SNAPSHOT_BLOCK, snapshotDate } from "@/lib/snapshot";
 import { useWrongNetwork } from "@/lib/web3-helpers";
 
 export function AdminLink({ lang }: { lang: Language }) {
@@ -77,9 +78,9 @@ export function IndexerBadge({ source, lang }: { source: "live" | "fallback"; la
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 font-sans text-xs text-background/70" title={t.dashboard.fallbackBanner}>
+    <span className="inline-flex items-center gap-1.5 font-sans text-xs text-background/70" title={t.dashboard.fallbackBanner(snapshotDate(lang), SNAPSHOT_BLOCK)}>
       <span className="h-1.5 w-1.5 rounded-full bg-background/50" />
-      {t.header.fallback}
+      {t.header.fallback(snapshotDate(lang, "short"))}
     </span>
   );
 }

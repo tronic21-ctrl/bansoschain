@@ -70,7 +70,7 @@ const id = {
     about: "Tentang prototype",
     prototype: "Prototype",
     live: "Live",
-    fallback: "Mode Demo - data cadangan",
+    fallback: (date: string) => `Snapshot on-chain per ${date}`,
   },
 
   about: {
@@ -97,7 +97,8 @@ const id = {
       "Setiap pencairan bantuan sosial tercatat di blockchain dan bisa diperiksa siapa pun. Nama penerima disamarkan. Klik satu baris untuk melihat detailnya.",
     wrongNetworkLead: (chainId: number) => `Dompet terhubung ke jaringan yang salah (Chain ID: ${chainId}). BanSOSChain beroperasi di `,
     wrongNetworkChain: "BNB Chain Testnet (Chain ID 97)",
-    fallbackBanner: "Data langsung belum bisa dimuat. Tabel di bawah menampilkan data cadangan, bukan data real-time.",
+    fallbackBanner: (date: string, block: number) =>
+      `Snapshot data on-chain per ${date} (blok ${block}). Indexer sedang offline, jadi data sesudah tanggal itu belum tampil.`,
     loadingData: "Memuat data…",
     loadFailed: "Gagal memuat data.",
     submitted: "Diajukan",
@@ -208,7 +209,7 @@ const id = {
       label: "Bukti pencairan",
       caption: "Satu pencairan, apa adanya dari data audit.",
       sourceLive: "Live dari indexer",
-      sourceFallback: "Mode Demo, data cadangan",
+      sourceFallback: (date: string) => `Snapshot on-chain per ${date}`,
       recipient: "Penerima (ID hash)",
       program: "Program",
       submitted: "Diajukan",
@@ -220,7 +221,7 @@ const id = {
       amount: "Jumlah",
       tokenNote: "mDANA adalah token uji, tanpa nilai uang.",
       viewTx: "Lihat transaksi di BscScan",
-      noTx: "Hash transaksi tidak tersedia di Mode Demo.",
+      noTx: "Hash transaksi tidak tersedia.",
       empty: "Belum ada pencairan yang tercatat.",
       loading: "Memuat bukti pencairan…",
       seeAll: "Lihat semua pencairan",
@@ -235,7 +236,7 @@ const id = {
           source: "Sumber: Kompas, Juni 2026",
         },
         { value: "24", unit: "jam", label: "Masa sanggah setelah persetujuan, sebelum dana bisa dicairkan.", source: "" },
-        { value: "2", unit: "kontrak", label: "Terverifikasi di BscScan Testnet. 19 tes, coverage cabang 100%.", source: "" },
+        { value: "2", unit: "kontrak", label: "Terverifikasi di BscScan Testnet. 22 tes, coverage cabang 100%.", source: "" },
       ],
     },
     positioning: {
@@ -358,7 +359,7 @@ const en: Text = {
     about: "About prototype",
     prototype: "Prototype",
     live: "Live",
-    fallback: "Demo Mode - backup data",
+    fallback: (date) => `On-chain snapshot, ${date}`,
   },
 
   about: {
@@ -384,7 +385,8 @@ const en: Text = {
       "Every social aid disbursement is recorded on the blockchain and can be checked by anyone. Recipient names are masked. Click a row to see its details.",
     wrongNetworkLead: (chainId) => `Wallet is connected to the wrong network (Chain ID: ${chainId}). BanSOSChain operates on `,
     wrongNetworkChain: "BNB Chain Testnet (Chain ID 97)",
-    fallbackBanner: "Live data cannot be loaded right now. The table below shows backup data, not real-time data.",
+    fallbackBanner: (date, block) =>
+      `On-chain data snapshot as of ${date} (block ${block}). The indexer is offline, so anything after that date is not shown yet.`,
     loadingData: "Loading data…",
     loadFailed: "Failed to load data.",
     submitted: "Submitted",
@@ -494,7 +496,7 @@ const en: Text = {
       label: "Disbursement receipt",
       caption: "One disbursement, exactly as the audit data shows it.",
       sourceLive: "Live from the indexer",
-      sourceFallback: "Demo Mode, backup data",
+      sourceFallback: (date) => `On-chain snapshot as of ${date}`,
       recipient: "Recipient (ID hash)",
       program: "Program",
       submitted: "Submitted",
@@ -506,7 +508,7 @@ const en: Text = {
       amount: "Amount",
       tokenNote: "mDANA is a test token with no monetary value.",
       viewTx: "View transaction on BscScan",
-      noTx: "Transaction hash is not available in Demo Mode.",
+      noTx: "Transaction hash not available.",
       empty: "No disbursement has been recorded yet.",
       loading: "Loading disbursement receipt…",
       seeAll: "See all disbursements",
@@ -521,7 +523,7 @@ const en: Text = {
           source: "Source: Kompas, June 2026",
         },
         { value: "24", unit: "hours", label: "Objection window after approval, before funds can be paid out.", source: "" },
-        { value: "2", unit: "contracts", label: "Verified on BscScan Testnet. 19 tests, 100% branch coverage.", source: "" },
+        { value: "2", unit: "contracts", label: "Verified on BscScan Testnet. 22 tests, 100% branch coverage.", source: "" },
       ],
     },
     positioning: {

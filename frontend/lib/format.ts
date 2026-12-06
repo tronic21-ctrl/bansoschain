@@ -15,3 +15,10 @@ export function formatAmount(weiString: string): string {
   const whole = wei / divisor;
   return `${whole.toString()} mDANA`;
 }
+
+/** A calendar date in WIB, so the snapshot date reads the same for every visitor. */
+export function formatDateWIB(unixSeconds: number, locale: string, month: "long" | "short" = "long"): string {
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month, year: "numeric", timeZone: "Asia/Jakarta" }).format(
+    new Date(unixSeconds * 1000),
+  );
+}

@@ -17,7 +17,7 @@ Social-aid programs in Indonesia face recurring allegations of misuse, with litt
 
 ## Solution
 
-BanSosChain is a proof-of-disbursement layer built on top of the existing system, not a replacement for it. Every aid application moves through a clear flow: submitted, assessed by an AI judge, approved by a verifier, held through a 24-hour objection window, then actually transferred on-chain to the recipient's wallet. Every step produces a transaction anyone can verify on BscScan, no permission or special access required.
+BanSosChain is a proof-of-disbursement layer built on top of the existing system, not a replacement for it. Every aid application moves through a clear flow: submitted, assessed by an AI judge whose verdict is written on-chain directly (no human sign-off before it), held through a 24-hour objection window in which anyone can object and a verifier can suspend the recipient, then actually transferred on-chain to the recipient's wallet. Every step produces a transaction anyone can verify on BscScan, no permission or special access required.
 
 ## What Is Real and What Is Simulated
 
@@ -37,7 +37,7 @@ flowchart LR
     D -.->|verifier| F[Suspended]
 ```
 
-Objections are recorded on-chain as signals. They never suspend a recipient automatically — a verifier reviews and decides.
+Objections are recorded on-chain as signals. They never suspend a recipient automatically: a verifier reviews and decides.
 
 ## Architecture
 
@@ -63,7 +63,7 @@ Token-agnostic by design: the program token is a plain address, so USDT or IDRX 
 - No upgradeable proxy: the owner cannot silently change the rules after deployment.
 - `cairkan()` is permissionless (a keeper pattern): anyone can trigger a disbursement, but funds always go to the recipient wallet on record.
 - Ownable2Step on both contracts, custom errors decoded into readable messages in the UI.
-- Verified on BscScan (Exact Match), 19 tests, 100% branch coverage.
+- Verified on BscScan (Exact Match), 22 tests, 100% line and branch coverage.
 - AI verdicts come from an off-chain LLM (Gemini) and are written on-chain by a relayer. The service re-reads on-chain status before acting, so a lagging indexer cannot cause duplicate approvals.
 
 ## Known Limitations and Next Steps
@@ -99,7 +99,7 @@ cd ponder && npm install && npm run dev
 cd frontend && npm install && npm run dev
 ```
 
-You'll need your own RPC URL and deployed contract addresses in each `.env` — see `.env.example` where present. Never commit real private keys.
+You'll need your own RPC URL and deployed contract addresses in each `.env`; see `.env.example` where present. Never commit real private keys.
 
 ## Sources
 

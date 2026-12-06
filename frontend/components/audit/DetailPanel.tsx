@@ -6,7 +6,6 @@ import { beneficiaryRegistryAbi } from "@/lib/abi";
 import type { AuditRow } from "@/lib/audit";
 import { bscscanAddress, REGISTRY } from "@/lib/contracts";
 import { formatTimestamp, shortenHex } from "@/lib/format";
-import type { IndexerSource } from "@/lib/graphql";
 import { text, type Language } from "@/lib/i18n/text";
 import { maskName, proofLabel } from "@/lib/mask";
 import { PROOF_URL_OVERRIDES } from "@/lib/proof-overrides";
@@ -20,10 +19,9 @@ type DetailPanelProps = {
   row: AuditRow;
   onClose: () => void;
   lang: Language;
-  source: IndexerSource;
 };
 
-export function DetailPanel({ row, onClose, lang, source }: DetailPanelProps) {
+export function DetailPanel({ row, onClose, lang }: DetailPanelProps) {
   const t = text[lang];
   const { data: onchain } = useReadContract({
     address: REGISTRY,
@@ -86,7 +84,7 @@ export function DetailPanel({ row, onClose, lang, source }: DetailPanelProps) {
       <ol className="ml-1 space-y-4 border-l border-border text-sm">
         <TimelineItem
           label={t.detail.submitted}
-          date={source === "live" && onchain?.[5] ? formatTimestamp(Number(onchain[5])) : undefined}
+          date={formatTimestamp(row.registeredAt)}
           txHash={row.registeredTxHash}
           lang={lang}
         />

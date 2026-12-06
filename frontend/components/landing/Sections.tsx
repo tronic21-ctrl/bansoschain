@@ -135,7 +135,7 @@ export function HonestNote({ lang }: { lang: Language }) {
   const h = text[lang].landing.honest;
   return (
     <section className={`${container} py-16 md:py-24`}>
-      <div className="grid gap-8 border-l-4 border-accent-warning bg-surface p-6 md:p-10 lg:grid-cols-12">
+      <div className="grid gap-8 bg-surface p-6 md:p-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="font-mono text-label uppercase text-accent-warning">{h.kicker}</p>
           <h2 className="mt-4 text-title text-balance md:text-2xl md:leading-snug">{h.title}</h2>
