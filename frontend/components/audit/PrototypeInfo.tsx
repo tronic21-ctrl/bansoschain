@@ -25,24 +25,24 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
       }}
     >
       <section
-        className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto border border-border bg-surface p-5 shadow-xl sm:p-6"
+        className="animate-fade-slide-up max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-panel bg-plane-paper p-5 shadow-xl sm:p-8"
         role="dialog"
         aria-modal="true"
         aria-labelledby="prototype-info-title"
       >
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-border pb-4">
           <div>
-            <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-accent-verified">
+            <p className="mb-2 font-mono text-label uppercase text-accent-verified">
               {about.kicker}
             </p>
-            <h2 id="prototype-info-title" className="font-sans text-2xl">
+            <h2 id="prototype-info-title" className="text-2xl font-semibold tracking-tight">
               {about.title}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 text-sm text-foreground/50 underline hover:text-foreground"
+            className="shrink-0 rounded-full bg-plane-cream px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
           >
             {t.common.close}
           </button>
@@ -52,15 +52,15 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
           <section className="space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.aboutHeading}</h3>
             <p className="text-base font-sans">{about.intro}</p>
-            <p className="bg-accent-warning p-3 text-white">{about.simulatedNotice}</p>
+            <p className="rounded-card bg-accent-warning p-4 text-background">{about.simulatedNotice}</p>
           </section>
 
           <section className="space-y-4 pt-4">
             <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.stepsHeading}</h3>
             <div className="space-y-3">
               {t.howItWorks.steps.map(({ number, title, description }) => (
-                <div key={number} className="flex gap-4 border border-border bg-background p-3 sm:p-4 items-start">
-                  <div className="flex shrink-0 h-8 w-8 items-center justify-center bg-accent-verified font-mono text-sm text-white">
+                <div key={number} className="flex items-start gap-4 rounded-card bg-plane-cream p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-verified font-mono text-sm text-background">
                     {number}
                   </div>
                   <div>

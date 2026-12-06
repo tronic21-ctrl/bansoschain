@@ -70,6 +70,11 @@ function ReceiptBody({ row, source, lang }: { row: AuditRow; source: IndexerSour
   // A fixed rule rather than a computed end time: the indexer keeps the first approval,
   // while the contract restarts the window from the latest one.
   lines.push(["window", r.objectionWindow, r.objectionWindowValue]);
+  // Only the on-chain snapshot carries status history, so these rows appear only when it exists.
+  row.suspensions.forEach((s, i) => {
+    lines.push([`suspended-${i}`, r.suspended, date(s.suspendedAt)]);
+    if (s.restoredAt) lines.push([`restored-${i}`, r.restored, date(s.restoredAt)]);
+  });
   if (row.disbursedAt) lines.push(["disbursed", r.disbursed, date(row.disbursedAt)]);
   lines.push(["objections", r.objections, String(row.disputes.length)]);
 

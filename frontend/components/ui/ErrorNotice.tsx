@@ -8,11 +8,11 @@ type ErrorNoticeProps = {
 
 export function ErrorNotice({ title, message, onClose, closeLabel }: ErrorNoticeProps) {
   return (
-    <div className="bg-accent-rejected p-3 text-xs font-sans text-white space-y-1">
+    <div className="space-y-1 rounded-card bg-accent-rejected p-4 font-sans text-xs text-background">
       {onClose ? (
         <div className="flex items-center justify-between font-semibold">
           <span>{title}</span>
-          <button type="button" onClick={onClose} className="text-white/70 hover:text-white underline text-[11px]">
+          <button type="button" onClick={onClose} className="text-[11px] text-background/75 underline hover:text-background">
             {closeLabel}
           </button>
         </div>

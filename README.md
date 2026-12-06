@@ -76,6 +76,8 @@ Token-agnostic by design: the program token is a plain address, so USDT or IDRX 
 - Masking the name alone isn't sufficient. Granular details (sub-district, personal narrative) act as strong quasi-identifiers in a small population, and a displayed wallet address is a separate re-identification vector if later linked to a KYC'd account.
 - Next: hash-based content separation (above) addresses this directly; ZK hardens identity, not document content.
 - Next: validate the flow with a real regional social-affairs agency.
+- Indexer bug: the Ponder handlers for `DanaDicairkan` and `SanggahanDiajukan` build row ids from `event.log.index`, which does not exist, so every id ends in `-undefined`. Two such events in one transaction would share an id and one would be dropped. Next: use `event.log.logIndex`.
+- The indexer keeps the first `PencairanDisetujui` for each recipient, while the contract keeps the latest approval time, so the dashboard can show an approval a few minutes earlier than the one the 24-hour window counts from when the AI service approves the same application more than once. It also stores only the current status, so suspend and reinstate history is not indexed; the on-chain snapshot bundled with the frontend carries it separately.
 
 ## Repo structure
 

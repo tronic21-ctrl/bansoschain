@@ -23,14 +23,14 @@ export function SummaryStrip({ rows, lang }: { rows: AuditRow[]; lang: Language 
   ];
 
   return (
-    <div className="grid min-w-0 grid-cols-3 border border-border bg-surface">
+    <dl className="grid min-w-0 grid-cols-3 rounded-card bg-plane-paper py-2">
       {stats.map((s, i) => (
-        <div key={s.label} className={`min-w-0 p-3 sm:p-4 ${i > 0 ? "border-l border-border" : ""}`}>
-          <div className="font-sans text-2xl sm:text-3xl">{s.value}</div>
-          <div className="text-xs text-foreground/60 sm:text-sm">{s.label}</div>
+        <div key={s.label} className={`flex min-w-0 flex-col-reverse px-4 py-3 sm:px-5 ${i > 0 ? "border-l border-border" : ""}`}>
+          <dt className="mt-1 text-xs text-foreground/60 sm:text-sm">{s.label}</dt>
+          <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{s.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
@@ -51,7 +51,7 @@ export function ProgramSummaryCard({ programId, lang }: { programId: `0x${string
   const pct = totalCap > 0n ? Number((totalDisbursed * 100n) / totalCap) : 0;
 
   return (
-    <div className="min-w-0 border border-border bg-surface p-4 space-y-2">
+    <div className="min-w-0 space-y-3 rounded-card bg-plane-paper p-4 sm:p-5">
       <div className="flex flex-col gap-1 font-sans text-sm sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0 break-words text-foreground/60">
           {t.program} <span>{shortenHex(programId)}</span><CopyButton value={programId} what="Program ID" lang={lang} />{!active && t.programInactive}
@@ -60,8 +60,8 @@ export function ProgramSummaryCard({ programId, lang }: { programId: `0x${string
           {formatAmount(totalDisbursed.toString())} / {formatAmount(totalCap.toString())}
         </span>
       </div>
-      <div className="h-1.5 w-full bg-border">
-        <div className="h-1.5 bg-accent-verified" style={{ width: `${pct}%` }} />
+      <div className="h-2 w-full overflow-hidden rounded-full bg-plane-cream">
+        <div className="h-2 rounded-full bg-accent-verified" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

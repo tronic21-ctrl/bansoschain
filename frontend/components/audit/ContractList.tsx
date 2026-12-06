@@ -11,10 +11,10 @@ const CONTRACTS = [
 export function ContractList({ lang }: { lang: Language }) {
   const t = text[lang].dashboard;
   return (
-    <div className="space-y-2 text-sm">
-      <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{t.verifyHeading}</h3>
+    <div className="space-y-2 rounded-card bg-plane-paper p-5 text-sm sm:p-6">
+      <h2 className="font-mono text-label uppercase text-accent-verified">{t.verifyHeading}</h2>
       <p className="max-w-2xl text-foreground/70">{t.verifyBody}</p>
-      <div className="space-y-1 text-foreground/70 break-all">
+      <div className="space-y-2 break-all border-t border-border pt-3 text-foreground/70">
         {CONTRACTS.map(({ name, address }) =>
           address ? (
             <div key={name}>

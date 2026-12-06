@@ -9,7 +9,7 @@ export function useAuditTrail() {
   return useQuery({
     queryKey: ["audit-trail"],
     queryFn: fetchAuditTrail,
-    select: (result) => ({ rows: buildAuditRows(result.data), source: result.source }),
+    select: (result) => ({ rows: buildAuditRows(result.data, result.statusEvents), source: result.source }),
     refetchInterval: 15_000,
   });
 }

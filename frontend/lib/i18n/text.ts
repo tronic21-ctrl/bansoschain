@@ -95,7 +95,9 @@ const id = {
   },
 
   dashboard: {
+    kicker: "Jejak audit publik",
     title: "Audit Pencairan Bansos",
+    selectPrompt: "Pilih satu baris di tabel untuk melihat detail, bukti, dan aksinya.",
     intro:
       "Setiap pencairan bantuan sosial tercatat di blockchain dan bisa diperiksa siapa pun. Nama penerima disamarkan. Klik satu baris untuk melihat detailnya.",
     wrongNetworkLead: (chainId: number) => `Dompet terhubung ke jaringan yang salah (Chain ID: ${chainId}). BanSOSChain beroperasi di `,
@@ -129,7 +131,19 @@ const id = {
     disbursed: "Dana Cair",
     objection: "Sanggahan",
     by: "Oleh",
-    connectToDisburse: "Connect wallet dulu untuk mencairkan dana.",
+    suspended: "Disuspend",
+    restored: "Dipulihkan",
+    actions: "Aksi",
+    connectToDisburse:
+      "Hubungkan wallet dulu. Siapa pun boleh memicu pencairan, dan dananya tetap masuk ke wallet penerima yang tercatat.",
+    cannotDisburseBecause: {
+      menunggu_verifikasi: "Belum disetujui, jadi belum bisa dicairkan.",
+      disetujui_masa_sanggah: "Masih dalam masa sanggah 24 jam sejak disetujui.",
+      dicairkan: "Dana untuk pengajuan ini sudah dicairkan.",
+      ditolak: "Pengajuan ditolak, jadi tidak ada dana yang bisa dicairkan.",
+      disuspend: "Penerima sedang disuspend oleh verifier.",
+      noProgram: "Pengajuan ini belum terhubung ke program.",
+    },
     switchToDisburse: "Pindah ke BSC Testnet untuk Cairkan Dana",
     processing: "Memproses…",
     disbursedDone: "Dana Cair ✓",
@@ -141,7 +155,9 @@ const id = {
   dispute: {
     label: "Ajukan Sanggahan",
     placeholder: "Jelaskan kecurigaan Anda soal pengajuan ini…",
-    connectFirst: "Connect wallet dulu untuk mengajukan sanggahan.",
+    connectFirst: "Hubungkan wallet dulu. Sanggahan dikirim sebagai transaksi dari wallet Anda dan tercatat on-chain.",
+    needReason: "Tulis alasan sanggahan dulu.",
+    notApproved: "Sanggahan baru bisa diajukan setelah pengajuan disetujui.",
     switchToObject: "Pindah ke BSC Testnet untuk Sanggah",
     submitted: "Sanggahan Terkirim ✓",
     submit: "Kirim Sanggahan",
@@ -219,6 +235,8 @@ const id = {
       approved: "Disetujui AI",
       objectionWindow: "Masa sanggah",
       objectionWindowValue: "24 jam",
+      suspended: "Disuspend",
+      restored: "Dipulihkan",
       disbursed: "Dana cair",
       objections: "Sanggahan",
       amount: "Jumlah",
@@ -385,7 +403,9 @@ const en: Text = {
   },
 
   dashboard: {
+    kicker: "Public audit trail",
     title: "Social Aid Disbursement Audit",
+    selectPrompt: "Select a row in the table to see its details, evidence and actions.",
     intro:
       "Every social aid disbursement is recorded on the blockchain and can be checked by anyone. Recipient names are masked. Click a row to see its details.",
     wrongNetworkLead: (chainId) => `Wallet is connected to the wrong network (Chain ID: ${chainId}). BanSOSChain operates on `,
@@ -419,7 +439,19 @@ const en: Text = {
     disbursed: "Disbursed",
     objection: "Objection",
     by: "By",
-    connectToDisburse: "Connect a wallet first to disburse funds.",
+    suspended: "Suspended",
+    restored: "Reinstated",
+    actions: "Actions",
+    connectToDisburse:
+      "Connect a wallet first. Anyone can trigger a payout, and the funds still go to the recipient's wallet on record.",
+    cannotDisburseBecause: {
+      menunggu_verifikasi: "Not approved yet, so it cannot be disbursed.",
+      disetujui_masa_sanggah: "Still inside the 24-hour objection window since approval.",
+      dicairkan: "Funds for this application have already been disbursed.",
+      ditolak: "The application was rejected, so there is nothing to disburse.",
+      disuspend: "The recipient is currently suspended by a verifier.",
+      noProgram: "This application is not linked to a program yet.",
+    },
     switchToDisburse: "Switch to BSC Testnet to Disburse Funds",
     processing: "Processing…",
     disbursedDone: "Funds Disbursed ✓",
@@ -431,7 +463,9 @@ const en: Text = {
   dispute: {
     label: "Submit Objection",
     placeholder: "Explain your concern about this application…",
-    connectFirst: "Connect a wallet first to submit an objection.",
+    connectFirst: "Connect a wallet first. The objection is sent as a transaction from your wallet and recorded on-chain.",
+    needReason: "Write the reason for your objection first.",
+    notApproved: "An objection can only be filed once the application is approved.",
     switchToObject: "Switch to BSC Testnet to Object",
     submitted: "Objection Submitted ✓",
     submit: "Submit Objection",
@@ -508,6 +542,8 @@ const en: Text = {
       approved: "Approved by AI",
       objectionWindow: "Objection window",
       objectionWindowValue: "24 hours",
+      suspended: "Suspended",
+      restored: "Reinstated",
       disbursed: "Disbursed",
       objections: "Objections",
       amount: "Amount",

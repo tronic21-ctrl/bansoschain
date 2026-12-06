@@ -1,5 +1,6 @@
 import { GraphQLClient, gql } from "graphql-request";
-import { ONCHAIN_SNAPSHOT } from "./onchain-snapshot";
+import type { StatusEvent } from "./audit";
+import { ONCHAIN_SNAPSHOT, SNAPSHOT_STATUS_EVENTS } from "./onchain-snapshot";
 
 const PONDER_URL = (process.env.NEXT_PUBLIC_PONDER_GRAPHQL_URL ?? "http://localhost:42069") + "/";
 export const ponderClient = new GraphQLClient(PONDER_URL);
@@ -51,15 +52,17 @@ export type IndexerSource = "live" | "fallback";
 export type FetchResult = {
   data: AuditTrailData;
   source: IndexerSource;
+  /** Suspend/reinstate history. Only the snapshot has it; the live indexer stores the latest status only. */
+  statusEvents: StatusEvent[];
 };
 
 export async function fetchAuditTrail(): Promise<FetchResult> {
   try {
     const data = await ponderClient.request<AuditTrailData>(AUDIT_TRAIL_QUERY);
-    return { data, source: "live" };
+    return { data, source: "live", statusEvents: [] };
   } catch (err) {
     console.warn("Ponder indexer offline/unreachable, fallback ke snapshot data on-chain:", err);
-    return { data: ONCHAIN_SNAPSHOT, source: "fallback" };
+    return { data: ONCHAIN_SNAPSHOT, source: "fallback", statusEvents: SNAPSHOT_STATUS_EVENTS };
   }
 }
 

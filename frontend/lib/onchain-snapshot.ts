@@ -1,3 +1,4 @@
+import type { StatusEvent } from "./audit";
 import type { AuditTrailData } from "./graphql";
 
 /**
@@ -191,3 +192,29 @@ export const ONCHAIN_SNAPSHOT: AuditTrailData = {
     ]
   }
 };
+
+/**
+ * Suspensions and the status change that ended each one, from the raw StatusDiperbarui
+ * logs in the same database. The indexer keeps only the latest status, so this history
+ * exists only in the snapshot; with the live indexer it is simply empty.
+ */
+export const SNAPSHOT_STATUS_EVENTS: StatusEvent[] = [
+  {
+    idHash: "0xaf311dca9eea9946d4a06438eab238b8c23d3247d54660f5ff5a02ee4ff5a20d",
+    status: "Suspended",
+    timestamp: "1789779722",
+    txHash: "0x0c036ded228eb7fe64ae1633306e2dfa4cde1d66df7c851dc8dae7b0f1c6b001"
+  },
+  {
+    idHash: "0xdb6361c6b9e9ce57966f96f805a6b92e0f75a6b0decc342e4b92da5e748fe81d",
+    status: "Suspended",
+    timestamp: "1789782421",
+    txHash: "0x7c26bf7f27da19f068afeb2603a6f5ecdadec1fd5a82e06f20a7b72b1c68836a"
+  },
+  {
+    idHash: "0xdb6361c6b9e9ce57966f96f805a6b92e0f75a6b0decc342e4b92da5e748fe81d",
+    status: "Verified",
+    timestamp: "1790310272",
+    txHash: "0x5fc62702d6dfea020f1e8ed7adfd0c80cf21b83df610999a12aa6c1b56b9607c"
+  }
+];
