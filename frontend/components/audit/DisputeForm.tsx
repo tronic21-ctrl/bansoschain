@@ -9,7 +9,7 @@ import { POOL } from "@/lib/contracts";
 import { text, type Language } from "@/lib/i18n/text";
 import { parseContractError, useWrongNetwork } from "@/lib/web3-helpers";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
-import { actionPill, ReasonLine } from "./ActionParts";
+import { actionPill, ReasonLine } from "@/components/ui/ActionParts";
 
 /** "Submit objection". Always shown; when it cannot be used, the reason sits right under it. */
 export function DisputeForm({ row, lang }: { row: AuditRow; lang: Language }) {

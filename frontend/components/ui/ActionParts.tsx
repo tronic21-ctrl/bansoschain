@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Pill for the detail panel actions. Disabled buttons turn into a quiet cream pill. */
+/** Pill for transaction buttons (audit detail panel, admin forms). Disabled buttons turn into a quiet cream pill. */
 export const actionPill =
   "inline-flex items-center justify-center rounded-full px-5 py-2.5 font-sans text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified disabled:bg-plane-cream disabled:text-foreground/55";
 
