@@ -10,7 +10,7 @@ export function SiteFooter({ lang }: { lang: Language }) {
   const f = t.landing.footer;
   const linkCls = "text-sm text-background/75 underline-offset-4 hover:text-background hover:underline";
   return (
-    <footer className="bg-foreground text-background">
+    <footer className="rounded-t-panel bg-plane-ink text-background">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-12 md:px-8 md:py-16">
         <div className="md:col-span-6">
           <Link href="/" aria-label={t.nav.home} className="inline-flex">

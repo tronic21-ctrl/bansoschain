@@ -30,7 +30,7 @@ export function ArrowCircleLink({ href, children, size = "md", tone = "dark", on
     >
       <span>{children}</span>
       <span className={`flex items-center justify-center rounded-full ${SIZE[size].circle} ${TONE[tone].circle}`}>
-        <ArrowIcon className={`${SIZE[size].icon} transition-transform motion-safe:group-hover:translate-x-0.5`} />
+        <ArrowIcon className={`motion-nudge ${SIZE[size].icon}`} />
       </span>
     </Link>
   );

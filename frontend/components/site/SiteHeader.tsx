@@ -39,7 +39,7 @@ export function SiteHeader({ lang }: { lang: Language }) {
   return (
     <div className="sticky top-3 z-40 px-4 sm:top-4 md:px-8">
       <div ref={headerRef} className="relative mx-auto max-w-6xl">
-        <header className="flex items-center justify-between gap-2 rounded-full border border-border bg-surface py-1.5 pl-3 pr-1.5 shadow-sm sm:pl-4">
+        <header className="flex items-center justify-between gap-2 rounded-full bg-plane-paper py-1.5 pl-3 pr-1.5 shadow-sm sm:pl-4">
           <Link href="/" aria-label={t.home} className="flex shrink-0 items-center">
             <Image
               src="/logo-wordmark-light.svg"
@@ -84,20 +84,20 @@ export function SiteHeader({ lang }: { lang: Language }) {
         </header>
 
         {menuOpen && (
-          <div id="site-menu" className="absolute inset-x-0 top-full mt-2 border border-border bg-surface p-2 shadow-sm md:hidden">
+          <div id="site-menu" className="animate-menu-pop absolute inset-x-0 top-full mt-2 rounded-card bg-plane-paper p-2 shadow-sm md:hidden">
             <nav aria-label={t.mainNav}>
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={closeMenu}
-                  className="block px-3 py-3 text-base text-foreground hover:bg-foreground/5"
+                  className="block rounded-full px-4 py-3 text-base text-foreground hover:bg-plane-cream"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <div className="mt-2 flex items-center justify-between border-t border-border px-3 pb-1 pt-3">
+            <div className="mt-2 flex items-center justify-between border-t border-border px-4 pb-1 pt-3">
               <span className="font-mono text-xs uppercase tracking-wider text-foreground/60">{t.language}</span>
               <LanguageToggle lang={lang} />
             </div>

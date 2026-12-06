@@ -4,6 +4,9 @@ export type Language = "id" | "en";
 
 export const LANGUAGES: readonly Language[] = ["id", "en"];
 
+/** Locale for dates and numbers on the landing page. */
+export const LOCALE: Record<Language, string> = { id: "id-ID", en: "en-GB" };
+
 export type ContractErrorKey =
   | "userRejected"
   | "insufficientFunds"
@@ -201,7 +204,7 @@ const id = {
   landing: {
     hero: {
       kicker: "Prototipe di BSC Testnet",
-      title: "Setiap rupiah bansos, tercatat.",
+      titleLines: ["Setiap rupiah", "bansos,", "tercatat."],
       body: "BanSOSChain mencatat pencairan bantuan sosial di blockchain publik, dari pengajuan sampai dana cair. Siapa pun bisa memeriksanya, tanpa izin dan tanpa akun.",
       secondary: "Lihat cara kerjanya",
     },
@@ -230,13 +233,15 @@ const id = {
       heading: "Dalam angka",
       items: [
         {
-          value: "Rp9,7",
+          prefix: "Rp",
+          value: 9.7,
+          decimals: 1,
           unit: "miliar",
           label: "Nilai program bansos daerah 2023 di Maluku Tengah yang sedang diselidiki kejaksaan. Kerugian negara belum dihitung.",
           source: "Sumber: Kompas, Juni 2026",
         },
-        { value: "24", unit: "jam", label: "Masa sanggah setelah persetujuan, sebelum dana bisa dicairkan.", source: "" },
-        { value: "2", unit: "kontrak", label: "Terverifikasi di BscScan Testnet. 22 tes, coverage cabang 100%.", source: "" },
+        { prefix: "", value: 24, decimals: 0, unit: "jam", label: "Masa sanggah setelah persetujuan, sebelum dana bisa dicairkan.", source: "" },
+        { prefix: "", value: 2, decimals: 0, unit: "kontrak", label: "Terverifikasi di BscScan Testnet. 22 tes, coverage cabang 100%.", source: "" },
       ],
     },
     positioning: {
@@ -488,7 +493,7 @@ const en: Text = {
   landing: {
     hero: {
       kicker: "Prototype on BSC Testnet",
-      title: "Every rupiah of social aid, on the record.",
+      titleLines: ["Every rupiah", "of social aid,", "on the record."],
       body: "BanSOSChain records social aid disbursements on a public blockchain, from application to payout. Anyone can check them, with no permission and no account.",
       secondary: "See how it works",
     },
@@ -517,13 +522,15 @@ const en: Text = {
       heading: "By the numbers",
       items: [
         {
-          value: "IDR 9.7",
+          prefix: "IDR ",
+          value: 9.7,
+          decimals: 1,
           unit: "billion",
           label: "Value of a 2023 regional social aid program in Maluku Tengah now under investigation by prosecutors. State losses have not been calculated yet.",
           source: "Source: Kompas, June 2026",
         },
-        { value: "24", unit: "hours", label: "Objection window after approval, before funds can be paid out.", source: "" },
-        { value: "2", unit: "contracts", label: "Verified on BscScan Testnet. 22 tests, 100% branch coverage.", source: "" },
+        { prefix: "", value: 24, decimals: 0, unit: "hours", label: "Objection window after approval, before funds can be paid out.", source: "" },
+        { prefix: "", value: 2, decimals: 0, unit: "contracts", label: "Verified on BscScan Testnet. 22 tests, 100% branch coverage.", source: "" },
       ],
     },
     positioning: {

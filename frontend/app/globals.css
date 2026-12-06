@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 :root {
+  /* Motion constants. Only transform and opacity are animated. */
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-hover: 200ms;
+  --motion-reveal: 640ms;
+  --motion-stagger: 90ms;
+  --motion-print-line: 380ms;
+  --motion-print-step: 120ms;
+
   --background: #f6f6f3;
   --page: #ecece7;
   --surface: #ffffff;
@@ -21,9 +29,21 @@
   --color-accent-verified-dark: var(--accent-verified-dark);
   --color-accent-rejected: var(--accent-rejected);
   --color-accent-warning: var(--accent-warning);
+  --color-page: var(--page);
+  /* Solid colour planes for cards and panels, all from the palette above. */
+  --color-plane-ink: var(--foreground);
+  --color-plane-forest: var(--accent-verified);
+  --color-plane-cream: var(--background);
+  --color-plane-paper: var(--surface);
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-sans);
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+/* Shape. Cards and panels are rounded; buttons, toggles and status labels are full pills (rounded-full). */
+@theme {
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
 }
 
 /* Type scale. Display sizes are fluid between 390px and 1440px wide; Inter tops out at 600. */
@@ -106,5 +126,85 @@ select option {
   .animate-menu-pop {
     transform-origin: top right;
     animation: menuPop 0.15s ease-out;
+  }
+}
+
+/*
+ * Landing motion. Everything here is opt-in through prefers-reduced-motion: no-preference,
+ * so with reduced motion the page is simply static. Hidden start states only exist on
+ * [data-reveal="armed"], which a script sets on elements that are still below the fold,
+ * so the content is fully visible before (and without) JavaScript.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes printLine {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero title, one line after another on page load. */
+  .motion-hero-line {
+    animation: rise var(--motion-reveal) var(--motion-ease-out) both;
+    animation-delay: calc(80ms + var(--i, 0) * var(--motion-stagger) * 1.6);
+  }
+
+  /* Receipt rows "print" top to bottom when the receipt first renders. */
+  .motion-print {
+    animation: printLine var(--motion-print-line) var(--motion-ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--motion-print-step));
+  }
+
+  /* Staggered reveal for a group of cards that starts below the fold. */
+  [data-reveal="armed"] .reveal-item {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  [data-reveal="shown"] .reveal-item {
+    transition:
+      opacity var(--motion-reveal) var(--motion-ease-out),
+      transform var(--motion-reveal) var(--motion-ease-out);
+    transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+  }
+
+  /* Arrow in a CTA slides a little toward where it goes. */
+  .motion-nudge {
+    transition: transform var(--motion-hover) var(--motion-ease-out);
+  }
+
+  .group:hover .motion-nudge,
+  .group:focus-visible .motion-nudge {
+    transform: translateX(3px);
+  }
+
+  /* Cards lift slightly on hover or keyboard focus. */
+  .motion-lift {
+    transition: transform var(--motion-hover) var(--motion-ease-out);
+  }
+
+  .motion-lift:focus-within {
+    transform: translateY(-4px);
+  }
+
+  @media (hover: hover) {
+    .motion-lift:hover {
+      transform: translateY(-4px);
+    }
   }
 }
