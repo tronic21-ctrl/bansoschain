@@ -96,8 +96,8 @@ const id = {
     benefits: [
       { title: "Transparan Sejak Dirancang", description: "Setiap langkah dicatat on-chain. Catatan yang sudah tersimpan tidak bisa dihapus atau diubah diam-diam." },
       { title: "Identitas Terlindungi", description: "Nama penerima ditampilkan tersamar (seperti di cek bansos resmi), dan setiap penerima dikenali di rantai lewat ID Hash, bukan NIK langsung." },
-      { title: "Langsung ke Penerima", description: "Dana tidak mengendap di pihak ketiga. Sistem mentransfer dana digital langsung ke akun (wallet) penerima." },
-      { title: "Jejak Terbuka (Audit Trail)", description: "Siapa pun, termasuk masyarakat dan pemerintah, bisa memantau status bantuan secara real-time." },
+      { title: "Langsung ke Penerima", description: "Saat dicairkan, kontrak mengirim dana langsung ke wallet penerima yang tercatat, dan tidak ada yang bisa mengalihkannya ke wallet lain." },
+      { title: "Jejak Terbuka (Audit Trail)", description: "Siapa pun bisa memeriksa setiap langkah di BscScan, kapan saja, tanpa perlu akun." },
     ],
   },
 
@@ -438,8 +438,8 @@ const en: Text = {
     benefits: [
       { title: "Transparent by Design", description: "Every step is recorded on-chain. Recorded entries cannot be deleted or quietly altered." },
       { title: "Identity Protection", description: "Recipient names are shown masked (like the official aid-checking portal), and each recipient is identified on-chain by an ID Hash, not by their national ID (NIK)." },
-      { title: "Direct to Recipient", description: "Funds do not sit with third parties. The system transfers digital funds directly to the recipient's account (wallet)." },
-      { title: "Open Audit Trail", description: "Anyone, including the public and government, can monitor the assistance status in real-time." },
+      { title: "Direct to Recipient", description: "At payout, the contract sends the funds straight to the recipient's wallet on record, and no one can redirect them to another wallet." },
+      { title: "Open Audit Trail", description: "Anyone can check every step on BscScan, at any time, without an account." },
     ],
   },
 
