@@ -9,11 +9,13 @@ export function formatTimestamp(unixSeconds: number, locale = "id-ID"): string {
   });
 }
 
+/** Whole mDANA from a wei string, without the unit (for columns whose header names it). */
+export function formatTokens(weiString: string): string {
+  return (BigInt(weiString) / BigInt(10) ** BigInt(18)).toString();
+}
+
 export function formatAmount(weiString: string): string {
-  const wei = BigInt(weiString);
-  const divisor = BigInt(10) ** BigInt(18);
-  const whole = wei / divisor;
-  return `${whole.toString()} mDANA`;
+  return `${formatTokens(weiString)} mDANA`;
 }
 
 /** A calendar date in WIB, so the snapshot date reads the same for every visitor. */

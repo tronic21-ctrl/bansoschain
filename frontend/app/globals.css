@@ -208,3 +208,38 @@ select option {
     }
   }
 }
+
+/*
+ * Quiet scrollbar for scroll areas inside the page (the sticky detail panel on /audit).
+ * Chromium and Safari take the ::-webkit-scrollbar rules, which also drop the Windows
+ * arrow buttons; Firefox, which has no such selector, gets the standard properties.
+ */
+.scroll-quiet::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-quiet::-webkit-scrollbar-track {
+  background: transparent;
+  /* Keep the thumb clear of the rounded corners. */
+  margin-block: var(--radius-panel);
+}
+
+.scroll-quiet::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-foreground) 20%, transparent);
+}
+
+.scroll-quiet::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+}
+
+.scroll-quiet::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-quiet {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-foreground) 25%, transparent) transparent;
+  }
+}

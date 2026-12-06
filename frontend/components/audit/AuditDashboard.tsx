@@ -126,7 +126,7 @@ export function AuditDashboard() {
                 <div
                   ref={panelRef}
                   key={selectedRow.idHash}
-                  className="animate-fade-slide-up scroll-mt-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:rounded-panel"
+                  className="animate-fade-slide-up scroll-quiet scroll-mt-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:rounded-panel"
                 >
                   <DetailPanel row={selectedRow} lang={lang} onClose={closePanel} />
                 </div>

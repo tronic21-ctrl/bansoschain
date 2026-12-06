@@ -1,5 +1,5 @@
-import { STATUS_PILL, type AuditRow } from "@/lib/audit";
-import { formatAmount, shortenHex } from "@/lib/format";
+import { STATUS_PILL, type AuditRow, type DisplayStatus } from "@/lib/audit";
+import { formatTokens, shortenHex } from "@/lib/format";
 import { text, type Language } from "@/lib/i18n/text";
 
 type AuditTableProps = {
@@ -13,14 +13,15 @@ type AuditTableProps = {
 
 export function AuditTable({ rows, hasAnyRows, selectedId, onSelect, lang }: AuditTableProps) {
   const t = text[lang];
+  const shortStatus: Partial<Record<DisplayStatus, string>> = t.statusShort;
   return (
     <div className="w-full min-w-0 overflow-hidden rounded-card bg-plane-paper">
       <table className="w-full table-fixed font-sans text-xs sm:text-sm">
         <thead>
           <tr className="border-b border-border text-left text-foreground/60">
-            <th className="w-[36%] px-3 py-3 font-medium sm:px-5">{t.dashboard.recipient}</th>
-            <th className="w-[38%] px-3 py-3 font-medium sm:px-5">{t.dashboard.status}</th>
-            <th className="w-[26%] px-3 py-3 font-medium sm:px-5">{t.dashboard.amount}</th>
+            <th className="w-[34%] px-3 py-3 font-medium sm:px-5">{t.dashboard.recipient}</th>
+            <th className="w-[44%] px-3 py-3 font-medium sm:px-5">{t.dashboard.status}</th>
+            <th className="w-[22%] px-3 py-3 font-medium sm:px-5">{t.dashboard.amount}</th>
           </tr>
         </thead>
         <tbody>
@@ -53,8 +54,10 @@ export function AuditTable({ rows, hasAnyRows, selectedId, onSelect, lang }: Aud
                   <td className={`break-words px-3 py-3 sm:px-5 ${selected ? "font-medium" : ""}`}>{shortenHex(row.idHash)}</td>
                   <td className="px-3 py-3 sm:px-5">
                     <span className="flex flex-wrap items-center gap-1.5">
-                      <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_PILL[row.status]}`}>
-                        {t.status[row.status]}
+                      <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_PILL[row.status]}`}>
+                        {/* Narrow cells get the short label; the panel and wide screens keep the full one. */}
+                        <span className="sm:hidden">{shortStatus[row.status] ?? t.status[row.status]}</span>
+                        <span className="hidden sm:inline">{t.status[row.status]}</span>
                       </span>
                       {row.disputes.length > 0 && (
                         <span className="inline-flex items-center rounded-full bg-accent-rejected/10 px-2.5 py-1 text-xs font-medium text-accent-rejected">
@@ -64,7 +67,7 @@ export function AuditTable({ rows, hasAnyRows, selectedId, onSelect, lang }: Aud
                     </span>
                   </td>
                   <td className="break-words px-3 py-3 tabular-nums sm:px-5">
-                    {row.amountPerBeneficiary ? formatAmount(row.amountPerBeneficiary) : "-"}
+                    {row.amountPerBeneficiary ? formatTokens(row.amountPerBeneficiary) : "-"}
                   </td>
                 </tr>
               );

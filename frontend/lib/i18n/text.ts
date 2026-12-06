@@ -47,6 +47,13 @@ const id = {
     dicairkan: "Dicairkan",
   } satisfies Record<DisplayStatus, string>,
 
+  /** Shorter pill labels for narrow table cells; statuses not listed use the full label. */
+  statusShort: {
+    menunggu_verifikasi: "Menunggu",
+    disetujui_masa_sanggah: "Masa sanggah",
+    siap_cair: "Siap cair",
+  } satisfies Partial<Record<DisplayStatus, string>>,
+
   // Labels inside the proof text file; Indonesian is the source, so no mapping.
   proofLabels: {} as Record<string, string>,
 
@@ -114,7 +121,7 @@ const id = {
     searchPlaceholder: "Cari ID hash atau status…",
     recipient: "Penerima",
     status: "Status",
-    amount: "Jumlah",
+    amount: "Jumlah (mDANA)",
     empty: "Belum ada pengajuan.",
     noMatches: "Tidak ada hasil yang cocok.",
     viewRowDetails: (shortHash: string) => `Lihat detail pengajuan ${shortHash}`,
@@ -139,11 +146,11 @@ const id = {
     cannotDisburseBecause: {
       menunggu_verifikasi: "Belum disetujui, jadi belum bisa dicairkan.",
       disetujui_masa_sanggah: "Masih dalam masa sanggah 24 jam sejak disetujui.",
-      dicairkan: "Dana untuk pengajuan ini sudah dicairkan.",
-      ditolak: "Pengajuan ditolak, jadi tidak ada dana yang bisa dicairkan.",
       disuspend: "Penerima sedang disuspend oleh verifier.",
       noProgram: "Pengajuan ini belum terhubung ke program.",
     },
+    disbursedOn: (date: string | null) => (date ? `Dana dicairkan ${date}` : "Dana sudah dicairkan"),
+    rejectedFinal: "Pengajuan ditolak. Tidak ada dana yang dicairkan.",
     switchToDisburse: "Pindah ke BSC Testnet untuk Cairkan Dana",
     processing: "Memproses…",
     disbursedDone: "Dana Cair ✓",
@@ -353,6 +360,12 @@ const en: Text = {
     dicairkan: "Disbursed",
   },
 
+  statusShort: {
+    menunggu_verifikasi: "Pending",
+    disetujui_masa_sanggah: "Approved",
+    siap_cair: "Ready to pay",
+  },
+
   proofLabels: {
     Nama: "Name",
     Domisili: "Residence",
@@ -422,7 +435,7 @@ const en: Text = {
     searchPlaceholder: "Search ID hash or status…",
     recipient: "Recipient",
     status: "Status",
-    amount: "Amount",
+    amount: "Amount (mDANA)",
     empty: "No applications yet.",
     noMatches: "No matching results.",
     viewRowDetails: (shortHash) => `View application details ${shortHash}`,
@@ -447,11 +460,11 @@ const en: Text = {
     cannotDisburseBecause: {
       menunggu_verifikasi: "Not approved yet, so it cannot be disbursed.",
       disetujui_masa_sanggah: "Still inside the 24-hour objection window since approval.",
-      dicairkan: "Funds for this application have already been disbursed.",
-      ditolak: "The application was rejected, so there is nothing to disburse.",
       disuspend: "The recipient is currently suspended by a verifier.",
       noProgram: "This application is not linked to a program yet.",
     },
+    disbursedOn: (date) => (date ? `Funds disbursed ${date}` : "Funds already disbursed"),
+    rejectedFinal: "Application rejected. No funds were disbursed.",
     switchToDisburse: "Switch to BSC Testnet to Disburse Funds",
     processing: "Processing…",
     disbursedDone: "Funds Disbursed ✓",
