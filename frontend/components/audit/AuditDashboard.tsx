@@ -98,7 +98,7 @@ export function AuditDashboard() {
         {isLoading && (
           <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3">
             <Spinner label={t.common.loading} />
-            <p className="font-sans text-sm text-foreground/60">{t.dashboard.loadingData}</p>
+            <p className="font-sans text-sm text-foreground/65">{t.dashboard.loadingData}</p>
           </div>
         )}
         {error && <p className="mt-6 font-sans text-sm text-accent-rejected">{t.dashboard.loadFailed}</p>}
@@ -131,7 +131,7 @@ export function AuditDashboard() {
                   <DetailPanel row={selectedRow} lang={lang} onClose={closePanel} />
                 </div>
               ) : (
-                <p className="hidden rounded-panel bg-plane-cream p-8 text-sm leading-relaxed text-foreground/60 lg:block">
+                <p className="hidden rounded-panel bg-plane-cream p-8 text-sm leading-relaxed text-foreground/65 lg:block">
                   {t.dashboard.selectPrompt}
                 </p>
               )}

@@ -50,7 +50,7 @@ export function DisputeForm({ row, lang }: { row: AuditRow; lang: Language }) {
         }}
         placeholder={dispute.placeholder}
         rows={3}
-        className="w-full resize-y rounded-card bg-plane-cream px-4 py-3 font-sans text-sm placeholder:text-foreground/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full resize-y rounded-card bg-plane-cream dark:inset-ring dark:inset-ring-border px-4 py-3 font-sans text-sm placeholder:text-foreground/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified disabled:cursor-not-allowed disabled:opacity-60"
       />
 
       {approved && isConnected && isWrongNetwork ? (

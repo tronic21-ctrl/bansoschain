@@ -42,7 +42,7 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-full bg-plane-cream px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
+            className="shrink-0 rounded-full bg-plane-cream px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-page dark:inset-ring dark:inset-ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
           >
             {t.common.close}
           </button>
@@ -50,13 +50,13 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
 
         <div className="space-y-6 text-sm leading-relaxed">
           <section className="space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.aboutHeading}</h3>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/65">{about.aboutHeading}</h3>
             <p className="text-base font-sans">{about.intro}</p>
             <p className="rounded-card bg-accent-warning p-4 text-background">{about.simulatedNotice}</p>
           </section>
 
           <section className="space-y-4 pt-4">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.stepsHeading}</h3>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/65">{about.stepsHeading}</h3>
             <div className="space-y-3">
               {t.howItWorks.steps.map(({ number, title, description }) => (
                 <div key={number} className="flex items-start gap-4 rounded-card bg-plane-cream p-4">
@@ -73,7 +73,7 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
           </section>
 
           <section className="space-y-4 pt-4 border-t border-border mt-6">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/50">{about.benefitsHeading}</h3>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/65">{about.benefitsHeading}</h3>
             <dl className="grid gap-4 sm:grid-cols-2">
               {about.benefits.map(({ title, description }) => (
                 <div key={title} className="border-t border-border pt-3">

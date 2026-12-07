@@ -12,7 +12,7 @@ export function ErrorNotice({ title, message, onClose, closeLabel }: ErrorNotice
       {onClose ? (
         <div className="flex items-center justify-between font-semibold">
           <span>{title}</span>
-          <button type="button" onClick={onClose} className="text-[11px] text-background/75 underline hover:text-background">
+          <button type="button" onClick={onClose} className="text-[11px] text-background underline hover:no-underline">
             {closeLabel}
           </button>
         </div>

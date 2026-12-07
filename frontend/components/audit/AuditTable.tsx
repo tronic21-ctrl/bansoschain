@@ -18,7 +18,7 @@ export function AuditTable({ rows, hasAnyRows, selectedId, onSelect, lang }: Aud
     <div className="w-full min-w-0 overflow-hidden rounded-card bg-plane-paper">
       <table className="w-full table-fixed font-sans text-xs sm:text-sm">
         <thead>
-          <tr className="border-b border-border text-left text-foreground/60">
+          <tr className="border-b border-border text-left text-foreground/65">
             <th className="w-[34%] px-3 py-3 font-medium sm:px-5">{t.dashboard.recipient}</th>
             <th className="w-[44%] px-3 py-3 font-medium sm:px-5">{t.dashboard.status}</th>
             <th className="w-[22%] px-3 py-3 font-medium sm:px-5">{t.dashboard.amount}</th>
@@ -27,7 +27,7 @@ export function AuditTable({ rows, hasAnyRows, selectedId, onSelect, lang }: Aud
         <tbody>
           {rows.length === 0 ? (
             <tr>
-              <td colSpan={3} className="p-8 text-center text-foreground/60">
+              <td colSpan={3} className="p-8 text-center text-foreground/65">
                 {hasAnyRows ? t.dashboard.noMatches : t.dashboard.empty}
               </td>
             </tr>

@@ -23,7 +23,8 @@
   --accent-verified: #1f6e5c;
   --accent-verified-dark: #2fa78c;
   --accent-rejected: #a8402f;
-  --accent-warning: #96691c;
+  /* Darker than the first #96691c (same hue): cream text on it, and on its 90% hover, now reaches 4.5:1. */
+  --accent-warning: #815a18;
   /* The forest plane shares the verified accent in light; dark needs its own lighter step. */
   --plane-forest: var(--accent-verified);
 
@@ -50,6 +51,12 @@
 
   color-scheme: dark;
 }
+
+/*
+ * In dark the neutral planes sit closer together (cream/paper 1.17:1, paper/page 1.27:1), so
+ * pill controls and fields of one plane placed on another get a 1px inset border-token line:
+ * dark:inset-ring dark:inset-ring-border. Inset keeps the size equal to the light theme.
+ */
 
 /*
  * While the theme switches, colour transitions are held for one frame so every surface swaps

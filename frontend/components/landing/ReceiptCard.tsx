@@ -28,7 +28,7 @@ export function ReceiptCard({ lang }: { lang: Language }) {
     <figure>
       <div className="overflow-hidden rounded-card bg-plane-paper font-mono text-sm">
         <div className="flex items-center justify-between gap-4 border-b border-dashed border-border px-5 py-4 md:px-6">
-          <span className="text-label uppercase text-foreground/60">{t.landing.receipt.label}</span>
+          <span className="text-label uppercase text-foreground/65">{t.landing.receipt.label}</span>
           {row && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-verified px-3 py-1 font-sans text-xs font-medium text-background">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-background" />
@@ -38,14 +38,14 @@ export function ReceiptCard({ lang }: { lang: Language }) {
         </div>
 
         {!data ? (
-          <p className="px-5 py-16 text-center font-sans text-foreground/60" role="status">{t.landing.receipt.loading}</p>
+          <p className="px-5 py-16 text-center font-sans text-foreground/65" role="status">{t.landing.receipt.loading}</p>
         ) : !row ? (
-          <p className="px-5 py-16 text-center font-sans text-foreground/60">{t.landing.receipt.empty}</p>
+          <p className="px-5 py-16 text-center font-sans text-foreground/65">{t.landing.receipt.empty}</p>
         ) : (
           <ReceiptBody row={row} source={data.source} lang={lang} />
         )}
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-foreground/60">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-foreground/65">
         <span>{t.landing.receipt.caption}</span>
         <Link href="/audit" className="group inline-flex items-center gap-1.5 font-medium text-foreground hover:underline">
           {t.landing.receipt.seeAll}
@@ -85,25 +85,25 @@ function ReceiptBody({ row, source, lang }: { row: AuditRow; source: IndexerSour
       <dl className="divide-y divide-dashed divide-border px-5 md:px-6">
         {lines.map(([key, label, value], i) => (
           <div key={key} className="motion-print flex items-baseline justify-between gap-4 py-2.5" style={stagger(i)}>
-            <dt className="font-sans text-foreground/60">{label}</dt>
+            <dt className="font-sans text-foreground/65">{label}</dt>
             <dd className="text-right tabular-nums text-foreground">{value}</dd>
           </div>
         ))}
       </dl>
 
       <div className="motion-print border-t border-dashed border-border px-5 py-5 md:px-6" style={stagger(lines.length)}>
-        <div className="font-sans text-sm text-foreground/60">{r.amount}</div>
+        <div className="font-sans text-sm text-foreground/65">{r.amount}</div>
         <div className="mt-1 font-sans text-4xl font-semibold tracking-tight tabular-nums">
-          {amount} <span className="text-xl font-medium text-foreground/60">{unit}</span>
+          {amount} <span className="text-xl font-medium text-foreground/65">{unit}</span>
         </div>
-        <p className="mt-2 font-sans text-xs text-foreground/60">{r.tokenNote}</p>
+        <p className="mt-2 font-sans text-xs text-foreground/65">{r.tokenNote}</p>
       </div>
 
       <div
         className="motion-print flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-plane-cream px-5 py-3.5 font-sans text-xs md:px-6"
         style={stagger(lines.length + 1)}
       >
-        <span className="inline-flex items-center gap-1.5 text-foreground/60">
+        <span className="inline-flex items-center gap-1.5 text-foreground/65">
           <span
             aria-hidden="true"
             className={`h-1.5 w-1.5 rounded-full ${source === "live" ? "bg-accent-verified" : "bg-foreground/40"}`}
@@ -121,7 +121,7 @@ function ReceiptBody({ row, source, lang }: { row: AuditRow; source: IndexerSour
             <ArrowIcon className="h-3.5 w-3.5 -rotate-45" />
           </a>
         ) : (
-          <span className="text-foreground/60">{r.noTx}</span>
+          <span className="text-foreground/65">{r.noTx}</span>
         )}
       </div>
     </>

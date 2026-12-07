@@ -89,7 +89,7 @@ function AccessGate({ lang }: { lang: Language }) {
     return (
       <div className="flex min-h-[30dvh] flex-col items-center justify-center gap-3 rounded-panel bg-plane-paper">
         <Spinner label={common.loading} />
-        <p className="text-sm text-foreground/60">{admin.checking}</p>
+        <p className="text-sm text-foreground/65">{admin.checking}</p>
       </div>
     );
   }
@@ -133,10 +133,10 @@ function ProgramList({ lang }: { lang: Language }) {
   return (
     <section className="space-y-3">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <h2 className="font-mono text-label uppercase text-foreground/60">{admin.programs}</h2>
-        <p className="text-xs leading-relaxed text-foreground/60">{admin.programsHint}</p>
+        <h2 className="font-mono text-label uppercase text-foreground/65">{admin.programs}</h2>
+        <p className="text-xs leading-relaxed text-foreground/65">{admin.programsHint}</p>
       </div>
-      {data && programIds.length === 0 && <p className="rounded-card bg-plane-paper p-4 text-sm text-foreground/60">{admin.noPrograms}</p>}
+      {data && programIds.length === 0 && <p className="rounded-card bg-plane-paper p-4 text-sm text-foreground/65">{admin.noPrograms}</p>}
       <div className="grid gap-3 lg:grid-cols-2">
         {programIds.map((pid) => (
           <ProgramSummaryCard key={pid} programId={pid} lang={lang} />

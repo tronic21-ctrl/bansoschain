@@ -7,7 +7,7 @@ import { setLanguage } from "@/lib/i18n/useLanguage";
 export function LanguageToggle({ lang, tone = "dark" }: { lang: Language; tone?: "dark" | "light" }) {
   const frame = tone === "dark" ? "border-border" : "border-background/30";
   const active = tone === "dark" ? "bg-foreground text-background" : "bg-background text-foreground";
-  const idle = tone === "dark" ? "text-foreground/60 hover:text-foreground" : "text-background/70 hover:text-background";
+  const idle = tone === "dark" ? "text-foreground/65 hover:text-foreground" : "text-background/70 hover:text-background";
   return (
     <div role="group" aria-label={text[lang].nav.language} className={`inline-flex rounded-full border p-0.5 font-mono text-xs ${frame}`}>
       {LANGUAGES.map((option) => (

@@ -16,7 +16,7 @@ const container = "mx-auto max-w-6xl px-4 md:px-8";
 
 function Kicker({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return (
-    <p className={`font-mono text-label uppercase ${tone === "dark" ? "text-accent-verified" : "text-background/70"}`}>
+    <p className={`font-mono text-label uppercase ${tone === "dark" ? "text-accent-verified" : "text-background/90"}`}>
       {children}
     </p>
   );
@@ -47,7 +47,7 @@ export function Hero({ lang }: { lang: Language }) {
           <ArrowCircleLink href="/audit" size="lg">{t.nav.openAudit}</ArrowCircleLink>
           <Link
             href="#cara-kerja"
-            className="inline-flex items-center rounded-full bg-plane-paper px-6 py-4 text-base font-medium text-foreground transition-colors hover:bg-plane-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
+            className="inline-flex items-center rounded-full bg-plane-paper px-6 py-4 text-base font-medium text-foreground transition-colors hover:bg-plane-cream dark:inset-ring dark:inset-ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
           >
             {hero.secondary}
           </Link>
@@ -121,7 +121,7 @@ export function Positioning({ lang }: { lang: Language }) {
                   >
                     {stage.tag}
                   </span>
-                  <span className={`mt-3 block text-xs ${ours ? "text-background/75" : "text-foreground/60"}`}>{stage.where}</span>
+                  <span className={`mt-3 block text-xs ${ours ? "text-background/90" : "text-foreground/65"}`}>{stage.where}</span>
                   <span className="mt-6 block text-title">{stage.title}</span>
                 </dt>
                 <dd className={`mt-2 text-sm leading-relaxed ${ours ? "text-background/85" : "text-foreground/70"}`}>{stage.body}</dd>
@@ -203,7 +203,7 @@ export function HonestNote({ lang }: { lang: Language }) {
               href={LIMITATIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-plane-cream px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
+              className="group inline-flex items-center gap-2 rounded-full bg-plane-cream px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-page dark:inset-ring dark:inset-ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
             >
               {h.limitations}
               <ArrowIcon className="h-4 w-4 -rotate-45" />
@@ -234,7 +234,7 @@ export function Contracts({ lang }: { lang: Language }) {
             contract.address ? (
               <li key={contract.name} className="rounded-card bg-plane-paper p-5 text-foreground md:p-6">
                 <p className="text-title">{contract.name}</p>
-                <p className="mt-1 text-sm text-foreground/60">{contract.role}</p>
+                <p className="mt-1 text-sm text-foreground/65">{contract.role}</p>
                 <p className="mt-4 break-all border-t border-border pt-4 font-mono text-sm text-foreground/80">
                   {contract.address}
                   <CopyButton value={contract.address} what={contract.name} lang={lang} />

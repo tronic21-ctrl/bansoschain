@@ -26,7 +26,7 @@ export function SummaryStrip({ rows, lang }: { rows: AuditRow[]; lang: Language 
     <dl className="grid min-w-0 grid-cols-3 rounded-card bg-plane-paper py-2">
       {stats.map((s, i) => (
         <div key={s.label} className={`flex min-w-0 flex-col-reverse px-4 py-3 sm:px-5 ${i > 0 ? "border-l border-border" : ""}`}>
-          <dt className="mt-1 text-xs text-foreground/60 sm:text-sm">{s.label}</dt>
+          <dt className="mt-1 text-xs text-foreground/65 sm:text-sm">{s.label}</dt>
           <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{s.value}</dd>
         </div>
       ))}
@@ -53,7 +53,7 @@ export function ProgramSummaryCard({ programId, lang }: { programId: `0x${string
   return (
     <div className="min-w-0 space-y-3 rounded-card bg-plane-paper p-4 sm:p-5">
       <div className="flex flex-col gap-1 font-sans text-sm sm:flex-row sm:items-center sm:justify-between">
-        <span className="min-w-0 break-words text-foreground/60">
+        <span className="min-w-0 break-words text-foreground/65">
           {t.program} <span>{shortenHex(programId)}</span><CopyButton value={programId} what="Program ID" lang={lang} />{!active && t.programInactive}
         </span>
         <span className="break-words tabular-nums sm:text-right">

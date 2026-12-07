@@ -73,7 +73,7 @@ export function StatusForm({ lang }: { lang: Language }) {
 
       {pending && pending.length > 0 && (
         <div className="rounded-card bg-plane-cream p-4">
-          <p className="mb-2 font-mono text-label uppercase text-foreground/60">{admin.pending}</p>
+          <p className="mb-2 font-mono text-label uppercase text-foreground/65">{admin.pending}</p>
           <ul className="divide-y divide-border">
             {pending.map((h) => (
               <li key={h} className="flex items-center justify-between gap-3 py-2 font-mono text-sm">
@@ -82,7 +82,7 @@ export function StatusForm({ lang }: { lang: Language }) {
                   type="button"
                   onClick={() => chooseId(h)}
                   aria-pressed={lookup.idHash.toLowerCase() === h.toLowerCase()}
-                  className="shrink-0 rounded-full bg-plane-paper px-3 py-1 font-sans text-xs font-medium transition-colors hover:bg-page aria-pressed:bg-plane-ink aria-pressed:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
+                  className="shrink-0 rounded-full bg-plane-paper px-3 py-1 font-sans text-xs font-medium transition-colors hover:bg-page aria-pressed:bg-plane-ink aria-pressed:text-background dark:inset-ring dark:inset-ring-border dark:aria-pressed:inset-ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
                 >
                   {admin.select}
                 </button>
@@ -107,7 +107,7 @@ export function StatusForm({ lang }: { lang: Language }) {
           className={inputCls}
         />
         {lookup.exists && currentName && (
-          <p className="mt-2 flex items-center gap-2 text-xs text-foreground/60">
+          <p className="mt-2 flex items-center gap-2 text-xs text-foreground/65">
             {admin.currentStatus}
             <span className="rounded-full bg-plane-cream px-2.5 py-0.5 font-medium text-foreground">{currentName}</span>
           </p>
@@ -127,7 +127,7 @@ export function StatusForm({ lang }: { lang: Language }) {
             setStatus(value);
           }}
         />
-        <p className="mt-1.5 text-xs leading-relaxed text-foreground/60">{statusOptions.find((o) => o.value === status)?.hint}</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-foreground/65">{statusOptions.find((o) => o.value === status)?.hint}</p>
       </div>
 
       <div className="space-y-3">

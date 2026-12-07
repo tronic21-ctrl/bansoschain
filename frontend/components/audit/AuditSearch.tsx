@@ -17,7 +17,7 @@ export function AuditSearch({ value, onChange, placeholder }: AuditSearchProps) 
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-full bg-plane-paper py-3 pl-11 pr-5 font-sans text-sm placeholder:text-foreground/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
+        className="w-full rounded-full bg-plane-paper dark:inset-ring dark:inset-ring-border py-3 pl-11 pr-5 font-sans text-sm placeholder:text-foreground/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
       />
     </div>
   );

@@ -113,7 +113,7 @@ export function Select<V extends string>({ labelId, value, options, onChange, di
         aria-activedescendant={open ? `${listId}-${activeIndex}` : undefined}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={handleKeyDown}
-        className="flex w-full items-center justify-between gap-3 rounded-full bg-plane-cream px-4 py-2.5 text-left font-sans text-sm text-foreground transition-colors enabled:hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-between gap-3 rounded-full bg-plane-cream dark:inset-ring dark:inset-ring-border px-4 py-2.5 text-left font-sans text-sm text-foreground transition-colors enabled:hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified disabled:cursor-not-allowed disabled:opacity-60"
       >
         <span className="truncate">{selected?.label}</span>
         <svg
@@ -122,7 +122,7 @@ export function Select<V extends string>({ labelId, value, options, onChange, di
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
-          className={`h-4 w-4 shrink-0 text-foreground/60 motion-safe:transition-transform motion-safe:duration-200 ${open ? "motion-safe:rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-foreground/65 motion-safe:transition-transform motion-safe:duration-200 ${open ? "motion-safe:rotate-180" : ""}`}
         >
           <path d="M6 9l6 6 6-6" />
         </svg>
@@ -152,7 +152,7 @@ export function Select<V extends string>({ labelId, value, options, onChange, di
               >
                 <span className="min-w-0">
                   <span className={`block ${isSelected ? "font-medium" : ""}`}>{option.label}</span>
-                  {option.hint && <span className="mt-0.5 block text-xs leading-relaxed text-foreground/60">{option.hint}</span>}
+                  {option.hint && <span className="mt-0.5 block text-xs leading-relaxed text-foreground/65">{option.hint}</span>}
                 </span>
                 {isSelected && (
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" className="mt-0.5 h-4 w-4 shrink-0 text-accent-verified">

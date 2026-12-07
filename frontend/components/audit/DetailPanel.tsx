@@ -52,7 +52,7 @@ function timelineFor(row: AuditRow, lang: Language): TimelineEntry[] {
       body: (
         <>
           <p>{d.alasanURI}</p>
-          <p className="text-xs text-foreground/60">{t.detail.by} {shortenHex(d.pelapor)}</p>
+          <p className="text-xs text-foreground/65">{t.detail.by} {shortenHex(d.pelapor)}</p>
         </>
       ),
     }),
@@ -83,7 +83,7 @@ export function DetailPanel({ row, onClose, lang }: DetailPanelProps) {
     enabled: Boolean(metadataURI),
   });
 
-  const labelCls = "block text-xs text-foreground/60 sm:inline sm:text-sm sm:text-foreground/70";
+  const labelCls = "block text-xs text-foreground/65 sm:inline sm:text-sm sm:text-foreground/70";
 
   return (
     <section aria-labelledby="detail-title" className="space-y-6 rounded-panel bg-plane-paper p-5 sm:p-7">
@@ -99,7 +99,7 @@ export function DetailPanel({ row, onClose, lang }: DetailPanelProps) {
         <button
           type="button"
           onClick={onClose}
-          className="shrink-0 rounded-full bg-plane-cream px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
+          className="shrink-0 rounded-full bg-plane-cream px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-page dark:inset-ring dark:inset-ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-verified"
         >
           {t.common.close}
         </button>
@@ -121,7 +121,7 @@ export function DetailPanel({ row, onClose, lang }: DetailPanelProps) {
 
       {proof && (
         <div className="min-w-0 space-y-3 rounded-card bg-plane-cream p-4 sm:space-y-1.5 sm:p-5">
-          <div className="mb-2 font-mono text-label uppercase text-foreground/60">{t.detail.applicationData}</div>
+          <div className="mb-2 font-mono text-label uppercase text-foreground/65">{t.detail.applicationData}</div>
           {proof
             .split("\n")
             .filter(Boolean)
@@ -132,7 +132,7 @@ export function DetailPanel({ row, onClose, lang }: DetailPanelProps) {
                 const value = line.slice(colonIdx + 1).trim();
                 return (
                   <div key={i} className="flex flex-col items-start gap-0 text-sm leading-relaxed sm:flex-row sm:gap-2">
-                    <span className="text-xs text-foreground/60 sm:w-[140px] sm:shrink-0 sm:text-sm sm:text-foreground/80">{proofLabel(key, t)}:</span>
+                    <span className="text-xs text-foreground/65 sm:w-[140px] sm:shrink-0 sm:text-sm sm:text-foreground/80">{proofLabel(key, t)}:</span>
                     <span className="min-w-0 break-words text-foreground">{key === "Nama" ? maskName(value) : value}</span>
                   </div>
                 );
@@ -159,7 +159,7 @@ export function DetailPanel({ row, onClose, lang }: DetailPanelProps) {
       </ol>
 
       <div className="space-y-5 border-t border-border pt-5">
-        <h3 className="font-mono text-label uppercase text-foreground/60">{t.detail.actions}</h3>
+        <h3 className="font-mono text-label uppercase text-foreground/65">{t.detail.actions}</h3>
         <DisburseAction row={row} lang={lang} />
         <DisputeForm row={row} lang={lang} />
       </div>

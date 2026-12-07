@@ -18,7 +18,7 @@ export function ContractList({ lang }: { lang: Language }) {
         {CONTRACTS.map(({ name, address }) =>
           address ? (
             <div key={name}>
-              <span className="block text-xs text-foreground/60 sm:inline sm:text-sm sm:text-foreground/70">{`${name}:`}</span> {address}
+              <span className="block text-xs text-foreground/65 sm:inline sm:text-sm sm:text-foreground/70">{`${name}:`}</span> {address}
               <CopyButton value={address} what={name} lang={lang} />
               <ExplorerLink href={bscscanAddress(address)} lang={lang} />
             </div>
