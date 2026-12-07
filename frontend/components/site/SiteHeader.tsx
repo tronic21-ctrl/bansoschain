@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { text, type Language } from "@/lib/i18n/text";
 import { ArrowCircleLink } from "./ArrowCircleLink";
 import { LanguageToggle } from "./LanguageToggle";
+import { ThemeToggle } from "./ThemeToggle";
 
 /** An extra header entry: a link, or a button that runs an action (like opening a dialog). */
 export type HeaderItem = { key: string; label: string; href?: string; onClick?: () => void };
@@ -97,16 +98,25 @@ export function SiteHeader({ lang, status, action, items = [] }: SiteHeaderProps
   return (
     <div className="sticky top-3 z-40 px-4 sm:top-4 md:px-8">
       <div ref={headerRef} className="relative mx-auto max-w-6xl">
-        <header className="flex items-center justify-between gap-2 rounded-full bg-plane-paper py-1.5 pl-3 pr-1.5 shadow-sm sm:pl-4">
+        <header className="flex items-center justify-between gap-2 rounded-full bg-plane-paper py-1.5 pl-3 pr-1.5 shadow-sm sm:pl-4 dark:ring-1 dark:ring-border">
           <div className="flex min-w-0 items-center gap-3">
             <Link href="/" aria-label={t.home} className="flex shrink-0 items-center">
+              {/* Both logos are rendered and CSS picks one, so the server HTML is right for either theme. */}
               <Image
                 src="/logo-wordmark-light.svg"
                 alt="BanSOSChain"
                 width={340}
                 height={84}
                 priority
-                className="h-[32px] w-auto sm:h-[40px]"
+                className="h-[32px] w-auto sm:h-[40px] dark:hidden"
+              />
+              <Image
+                src="/logo-wordmark-dark.svg"
+                alt="BanSOSChain"
+                width={340}
+                height={84}
+                priority
+                className="hidden h-[32px] w-auto sm:h-[40px] dark:block"
               />
             </Link>
             {status && <div className="hidden hd:block">{status}</div>}
@@ -149,8 +159,9 @@ export function SiteHeader({ lang, status, action, items = [] }: SiteHeaderProps
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className={`hidden ${wide ? "lg:block" : "md:block"}`}>
+            <div className={`hidden items-center gap-2 ${wide ? "lg:flex" : "md:flex"}`}>
               <LanguageToggle lang={lang} />
+              <ThemeToggle lang={lang} />
             </div>
             {action ?? <ArrowCircleLink href="/audit">{t.openAudit}</ArrowCircleLink>}
             <button
@@ -171,13 +182,17 @@ export function SiteHeader({ lang, status, action, items = [] }: SiteHeaderProps
         {menuOpen && (
           <div
             id="site-menu"
-            className={`animate-menu-pop absolute inset-x-0 top-full mt-2 rounded-card bg-plane-paper p-2 shadow-sm ${wide ? "lg:hidden" : "md:hidden"}`}
+            className={`animate-menu-pop absolute inset-x-0 top-full mt-2 rounded-card bg-plane-paper p-2 shadow-sm dark:ring-1 dark:ring-border ${wide ? "lg:hidden" : "md:hidden"}`}
           >
             <nav aria-label={t.mainNav}>{[...mainLinks, ...items].map((item) => renderItem(item, "menu"))}</nav>
             {status && <div className="mt-2 border-t border-border px-4 pb-1 pt-3">{status}</div>}
             <div className="mt-2 flex items-center justify-between border-t border-border px-4 pb-1 pt-3">
               <span className="font-mono text-xs uppercase tracking-wider text-foreground/60">{t.language}</span>
               <LanguageToggle lang={lang} />
+            </div>
+            <div className="flex items-center justify-between px-4 pb-1 pt-3">
+              <span className="font-mono text-xs uppercase tracking-wider text-foreground/60">{t.theme}</span>
+              <ThemeToggle lang={lang} />
             </div>
           </div>
         )}

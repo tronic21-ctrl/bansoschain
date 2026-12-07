@@ -191,6 +191,9 @@ const id = {
     menu: "Menu",
     closeMenu: "Tutup menu",
     language: "Bahasa",
+    theme: "Tema",
+    themeToDark: "Ganti ke tema gelap",
+    themeToLight: "Ganti ke tema terang",
   },
 
   // Shared by the landing cards and the About dialog, so both tell the same story.
@@ -533,6 +536,9 @@ const en: Text = {
     menu: "Menu",
     closeMenu: "Close menu",
     language: "Language",
+    theme: "Theme",
+    themeToDark: "Switch to dark theme",
+    themeToLight: "Switch to light theme",
   },
 
   howItWorks: {

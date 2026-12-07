@@ -18,14 +18,14 @@ export function PrototypeInfo({ onClose, lang }: { onClose: () => void; lang: La
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4 dark:bg-page/80"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <section
-        className="animate-fade-slide-up max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-panel bg-plane-paper p-5 shadow-xl sm:p-8"
+        className="animate-fade-slide-up max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-panel bg-plane-paper p-5 shadow-xl sm:p-8 dark:ring-1 dark:ring-border"
         role="dialog"
         aria-modal="true"
         aria-labelledby="prototype-info-title"

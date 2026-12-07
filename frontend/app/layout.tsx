@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import ContextProvider from "@/context";
 import { text } from "@/lib/i18n/text";
 import { SITE_URL } from "@/lib/links";
+import { themeInitScript } from "@/lib/theme";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -37,7 +38,12 @@ export default async function RootLayout({
   const cookies = headersList.get("cookie");
 
   return (
-    <html lang="id" className="h-full antialiased">
+    // data-theme is set by the inline script before React hydrates, so the server HTML cannot
+    // match it; suppressHydrationWarning covers only the attributes of <html> itself.
+    <html lang="id" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <ContextProvider cookies={cookies}>{children}</ContextProvider>
       </body>

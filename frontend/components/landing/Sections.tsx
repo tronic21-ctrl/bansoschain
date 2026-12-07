@@ -84,7 +84,7 @@ export function StatRibbon({ lang }: { lang: Language }) {
                   href={KOMPAS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-xs text-background/60 underline underline-offset-4 hover:text-background"
+                  className="mt-3 inline-block text-xs text-background/60 underline underline-offset-4 hover:text-background dark:text-background/70"
                 >
                   {item.source}
                 </a>

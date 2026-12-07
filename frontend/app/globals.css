@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/*
+ * Dark theme. data-theme on <html> is set before first paint by the inline script in
+ * app/layout.tsx. Almost nothing needs this variant: the tokens below change instead.
+ */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 :root {
   /* Motion constants. Only transform and opacity are animated. */
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -18,6 +24,39 @@
   --accent-verified-dark: #2fa78c;
   --accent-rejected: #a8402f;
   --accent-warning: #96691c;
+  /* The forest plane shares the verified accent in light; dark needs its own lighter step. */
+  --plane-forest: var(--accent-verified);
+
+  color-scheme: light;
+}
+
+/*
+ * Dark palette, derived only from the colours above: ink and cream swap places, the three
+ * neutral planes step up from #141513 (the dark logo's background) to a 6% cream-on-ink mix,
+ * and each accent keeps its hue and saturation with a higher lightness. Every text pair used
+ * in the components reaches 4.5:1 on its dark plane.
+ */
+:root[data-theme="dark"] {
+  --background: #1b1d1a;
+  --page: #141513;
+  --surface: #282a27;
+  --foreground: #f6f6f3;
+  --border: #474845;
+  --accent-verified: #37c3a3;
+  --accent-rejected: #e19e93;
+  --accent-warning: #dda546;
+  /* Dark text at 70% on the forest plane (the CTA kicker) needs a lighter plane than the accent. */
+  --plane-forest: #60d2b8;
+
+  color-scheme: dark;
+}
+
+/*
+ * While the theme switches, colour transitions are held for one frame so every surface swaps
+ * at once. The toggle's own icons keep their cross-fade.
+ */
+[data-theme-switching] *:not(.theme-icon) {
+  transition: none !important;
 }
 
 @theme inline {
@@ -32,7 +71,7 @@
   --color-page: var(--page);
   /* Solid colour planes for cards and panels, all from the palette above. */
   --color-plane-ink: var(--foreground);
-  --color-plane-forest: var(--accent-verified);
+  --color-plane-forest: var(--plane-forest);
   --color-plane-cream: var(--background);
   --color-plane-paper: var(--surface);
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
